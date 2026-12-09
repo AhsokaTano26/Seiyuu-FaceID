@@ -1,18 +1,58 @@
-# モデルバンドル
+# モデルバンドルと利用条件
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-既定のパスでは次のバンドル構成を使用します。
+モデル重み（約 416 MiB）は Git に含まれておらず、[GitHub Releases](https://github.com/AhsokaTano26/Seiyuu-FaceID/releases) から別途配布されます。推論時に PyTorch や scikit-learn は**不要**です。
 
-- `det_500m.onnx` は InsightFace buffalo_sc v0.7 の SCRFD 検出器です。[配布元](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_sc.zip)
-- `selected/adaface_ir101.onnx` は固定 AdaFace IR101/WebFace12M で、公式チェックポイントとアーキテクチャから変換しています。BGR、NCHW、112×112を入力し、`(pixel/255 - 0.5)/0.5` で正規化して512次元単位特徴量を出力します。[公式重み](https://drive.google.com/file/d/1dswnavflETcnAuplZj1IOKKP0eM8ITgT/view)、[アーキテクチャ](https://github.com/mk-minchul/AdaFace)
-- `selected/w600k_r50.onnx` は InsightFace buffalo_m v0.7 の固定 R50 です。RGB、NCHW、112×112を入力し、`pixel/127.5 - 1` で正規化して512次元出力をさらに正規化します。[配布元](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_m.zip)
-- `selected/classifier.npz` にローカルで学習した標準化パラメータ、ロジスティック回帰係数、順序付き人物ラベルを保存します。AdaFace、R50 の単位特徴量を順に連結して√2で割ります。実行時は sklearn の float32 標準化と安定化した多項 softmax を再現します。
-- `selected/manifest.json` に出典URLとSHA-256を記録し、モデル読込時に検証します。
-- `selected/evaluation.json`、`holdout_scores.npz`、`runtime_verification.json` に過去の選定モデルの評価記録を保存します。
+## クイックダウンロード
 
-過去のバンドルは約416 MiBです。重みは Git の管理対象外で別途配布します。環境を移す際はバンドル内の全ファイルを保持してください。実行時には NumPy と ONNX Runtime を使用します。
+```bash
+# 固定版モデルバンドルを取得して SHA-256 検証（Python 3.11+ が必要）
+python3 tools/fetch_models.py
 
-AdaFace の上流 MIT 表記を `selected/ADAFACE_LICENSE` に保持します。InsightFace のコードは MIT で、公開事前学習済み重みには非商用研究向け条件があります。プロジェクトと上流モデルの両方の利用条件に従ってください。
+# 取得済みアーカイブをオフラインで展開・検証する場合
+python3 tools/fetch_models.py --archive /path/to/models.tar.gz
+```
 
-ローカルの既定バンドルと `release/model-source.json` が固定するモデルは50クラスです。別途公開した `models-5cc19e9d5b1a30aa` は606クラスです。版を選ぶ際は分類ヘッドのSHA-256とmanifestを確認してください。[606クラス報告](../docs/MODEL_ACCURACY_20261103.ja.md)に詳細があります。
+## ディレクトリ構成
+
+```text
+models/
+├── det_500m.onnx                    # SCRFD 顔検出器（InsightFace buffalo_sc v0.7）
+└── selected/
+    ├── adaface_ir101.onnx           # 凍結 AdaFace IR101 / WebFace12M バックボーン
+    ├── w600k_r50.onnx               # 凍結 R50 バックボーン（InsightFace buffalo_m v0.7）
+    ├── classifier.npz               # StandardScaler + ロジスティック回帰重み・人物一覧
+    ├── manifest.json                # 取得元 URL と SHA-256（起動時に検証）
+    ├── MODEL_CARD.md                # モデルの適用範囲と由来
+    ├── ADAFACE_LICENSE              # 上流 AdaFace の MIT ライセンス表記
+    ├── evaluation.json              # 任意：ホールドアウト評価根拠
+    ├── holdout_scores.npz           # 任意：ホールドアウトスコア記録
+    └── runtime_verification.json    # 任意：ONNX 再抽出の一致検証記録
+```
+
+環境を移行する際は `models/selected/` 配下のファイルをそのまま保持してください。
+
+## モデル構成と前処理仕様
+
+| ファイル | 上流ソース | 入力仕様 | 出力・後処理 |
+| --- | --- | --- | --- |
+| `det_500m.onnx` | [InsightFace buffalo_sc v0.7](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_sc.zip) | 最大 `640×640` へリサイズ | 顔矩形、検出スコア、5 点ランドマーク |
+| `selected/adaface_ir101.onnx` | [AdaFace 公式重み](https://drive.google.com/file/d/1dswnavflETcnAuplZj1IOKKP0eM8ITgT/view) / [リポジトリ](https://github.com/mk-minchul/AdaFace) | BGR NCHW `112×112`、`(pixel/255 - 0.5) / 0.5` | 512 次元単位ベクトル |
+| `selected/w600k_r50.onnx` | [InsightFace buffalo_m v0.7](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_m.zip) | RGB NCHW `112×112`、`pixel/127.5 - 1` | 512 次元特徴量（実行時に L2 正規化） |
+| `selected/classifier.npz` | ローカル学習 | `[AdaFace, R50] / √2`（1024 次元） | float32 標準化 + 安定化多項 Softmax によるクラス確率 |
+
+## モデル版一覧
+
+| バージョン | 人物数 | 備考 |
+| --- | ---: | --- |
+| 既定ローカルバンドル・`release/model-source.json` | 50 | CI および `tools/fetch_models.py` の既定版 |
+| 公開版 `models-5cc19e9d5b1a30aa` | 606 | 別データセット・別公開版。詳細は [606 人物評価報告](../docs/MODEL_ACCURACY_20261103.ja.md) |
+
+バンドルを切り替える際は、分類器の SHA-256 と `manifest.json` を確認してください。
+
+## 上流ライセンス条件
+
+- **プロジェクトコード**：MIT ライセンス（[LICENSE](../LICENSE)）。
+- **AdaFace（`adaface_ir101.onnx`）**：上流の MIT 表記を `selected/ADAFACE_LICENSE` に保持しています。
+- **InsightFace（`det_500m.onnx`、`w600k_r50.onnx`）**：コードは MIT ライセンスですが、公開されている事前学習済み重みは上流規約により**非商用研究用途限定**です。本リポジトリの MIT ライセンスは上流の利用制限を変更しません。

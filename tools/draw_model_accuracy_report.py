@@ -26,16 +26,27 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
 from matplotlib.ft2font import FT2Font
-from matplotlib.patches import Patch
+from matplotlib.patches import FancyBboxPatch, Patch
 from matplotlib.text import Text
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "docs/figures/model_accuracy_20261103"
-INK = "#263746"
-BLUE = "#456D90"
-GREEN = "#628575"
-RED = "#AC5F53"
-AMBER = "#B1844B"
+
+# Reference-matched rounded ML-paper palette (teal / mint / deep teal-blue / crimson / slate)
+INK = "#111827"
+MUTED = "#4B5563"
+GRID = "#DCE3EC"
+TRACK = "#F1F4F8"
+BORDER = "#3B4A5E"
+PLUM = "#4A2545"
+TEAL_DEEP = "#127494"
+TEAL_MID = "#58A6A3"
+MINT = "#8ECBC4"
+MINT_SOFT = "#C6EAE2"
+SLATE_BORDER = "#A4B0C4"
+RED = "#DC2626"
+BLUSH = "#F8B4B4"
+AMBER = "#E08E45"
 
 
 def select_font(candidates):
@@ -53,90 +64,133 @@ def select_font(candidates):
 
 
 def style():
-    latin = select_font(
-        ["Times New Roman", "Liberation Serif", "TeX Gyre Termes", "Nimbus Roman", "Times"]
+    latin = select_font(["Comic Sans MS", "Chalkboard SE", "Arial Rounded MT Bold", "DejaVu Sans"])
+    cjk = select_font(
+        ["Resource Han Rounded CN", "Yuanti SC", "YouYuan", "Hiragino Sans GB", "STHeiti"]
     )
-    cjk = select_font(["SimSun", "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC"])
     plt.rcParams.update(
         {
             "font.family": [latin[0], cjk[0]],
-            "font.size": 9,
-            "axes.labelsize": 9,
-            "xtick.labelsize": 8,
-            "ytick.labelsize": 9,
+            "font.size": 9.5,
+            "axes.labelsize": 9.2,
+            "axes.titlesize": 9.8,
+            "xtick.labelsize": 8.5,
+            "ytick.labelsize": 9.0,
             "legend.fontsize": 8.5,
-            "legend.frameon": False,
-            "axes.linewidth": 0.7,
-            "axes.unicode_minus": True,
+            "legend.frameon": True,
+            "axes.linewidth": 1.2,
+            "xtick.major.width": 1.1,
+            "ytick.major.width": 1.1,
+            "xtick.major.size": 3.5,
+            "ytick.major.size": 3.5,
+            "xtick.direction": "out",
+            "ytick.direction": "out",
+            "axes.unicode_minus": False,
             "axes.axisbelow": True,
-            "hatch.linewidth": 0.35,
             "figure.facecolor": "white",
             "axes.facecolor": "white",
             "savefig.facecolor": "white",
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
             "svg.fonttype": "none",
-            "svg.hashsalt": "seiyuu-model-accuracy-20261103",
+            "svg.hashsalt": "seiyuu-model-accuracy-20261103-v3",
             "text.color": INK,
             "axes.labelcolor": INK,
-            "xtick.color": INK,
+            "xtick.color": MUTED,
             "ytick.color": INK,
         }
     )
     print(f"Fonts: Latin={latin[0]}; Chinese={cjk[0]}")
-    if latin[0] != "Times New Roman" or cjk[0] != "SimSun":
-        print("FONT FALLBACK: preferred family unavailable; permitted fallback selected")
     return latin, cjk
 
 
 def axes_style(ax, *, horizontal=False):
     ax.spines[["top", "right"]].set_visible(False)
+    ax.spines["bottom"].set_color(BORDER)
+    ax.spines["left"].set_color(BORDER)
     if horizontal:
         ax.spines["left"].set_visible(False)
         ax.tick_params(axis="y", length=0)
-    ax.grid(axis="x" if horizontal else "y", color="#E1E6E9", linewidth=0.5)
+    ax.grid(axis="x" if horizontal else "y", color=GRID, linewidth=0.8, linestyle="--", alpha=0.85)
+
+
+def add_header_pill(fig, x, y, text, fill="#F3F5F9", edge=SLATE_BORDER):
+    fig.text(
+        x,
+        y,
+        text,
+        va="top",
+        ha="left",
+        fontsize=9.6,
+        fontweight="bold",
+        color=INK,
+        bbox={
+            "boxstyle": "round,pad=0.35,rounding_size=0.35",
+            "facecolor": fill,
+            "edgecolor": edge,
+            "linewidth": 1.8,
+        },
+    )
 
 
 def draw_version_metrics(data):
-    fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.65))
-    fig.subplots_adjust(left=0.15, right=0.97, bottom=0.25, top=0.76, wspace=0.65)
+    fig, axes = plt.subplots(1, 2, figsize=(7.3, 3.8))
+    fig.subplots_adjust(left=0.18, right=0.96, bottom=0.22, top=0.72, wspace=0.56)
     labels = ["Top-1 准确率", "Top-5 准确率", "自动接受准确率", "自动接受覆盖率"]
     keys = ["top1_accuracy", "top5_accuracy", "accepted_precision", "coverage"]
-    versions = [("old", BLUE, "#DEE8F0", ""), ("new", GREEN, "#E1ECE5", "///")]
-    for index, (key, edge, fill, hatch) in enumerate(versions):
+    versions = [
+        ("old", TEAL_DEEP, "#DCEEFB", "a  历史模型：50 身份"),
+        ("new", TEAL_MID, MINT_SOFT, "b  当前发布：606 身份"),
+    ]
+    y = np.arange(len(keys))
+    for index, (key, color, pill_fill, heading) in enumerate(versions):
         model = data[key]
         ax = axes[index]
         values = [100 * model["metrics"][metric] for metric in keys]
         ax.barh(
-            np.arange(4),
-            values,
-            height=0.58,
-            color=fill,
-            edgecolor=edge,
-            linewidth=0.7,
-            hatch=hatch,
+            y,
+            [100] * 4,
+            height=0.56,
+            color=TRACK,
+            edgecolor=SLATE_BORDER,
+            linewidth=1.1,
+            linestyle="--",
+            zorder=1,
         )
-        for position, value in enumerate(values):
-            ax.text(5, position, f"{value:.2f}%", va="center", fontsize=10)
-        ax.set(yticks=np.arange(4), yticklabels=labels, xlim=(0, 100), xticks=[0, 50, 100])
+        ax.barh(y, values, height=0.56, color=color, edgecolor=PLUM, linewidth=1.35, zorder=2)
+        for pos, value in zip(y, values, strict=True):
+            ax.text(
+                value - 3.0,
+                pos,
+                f"{value:.2f}%",
+                va="center",
+                ha="right",
+                fontsize=9.0,
+                fontweight="bold",
+                color="white",
+                zorder=3,
+            )
+        ax.set(yticks=y, yticklabels=labels, xlim=(0, 102), xticks=[0, 25, 50, 75, 100])
         ax.invert_yaxis()
-        ax.set_xlabel("比例 / %")
+        ax.set_xlabel("比例 (%)", color=INK)
         axes_style(ax, horizontal=True)
-        x = 0.035 if index == 0 else 0.55
-        name = "历史" if index == 0 else "本次"
-        fig.text(x, 0.95, f"({'ab'[index]}) {name}模型：{model['class_count']} 身份", va="top")
-        fig.text(x, 0.88, model["tag"], va="top", fontsize=8.5)
+        x_head = 0.03 if index == 0 else 0.54
+        add_header_pill(fig, x_head, 0.94, heading, fill=pill_fill, edge=color)
         fig.text(
-            x, 0.82, f"各自留出测试：{model['metrics']['samples']:,} 张人脸", va="top", fontsize=8.5
+            x_head + 0.005,
+            0.825,
+            f"{model['tag']}  ·  留出测试 {model['metrics']['samples']:,} 张",
+            va="top",
+            fontsize=8.2,
+            color=MUTED,
         )
     fig.text(
-        0.035, 0.11, "两版的身份集合、测试样本与标签审核情况不同；仅描述各自结果。", fontsize=8.5
-    )
-    fig.text(
-        0.035,
-        0.045,
-        "自动接受阈值均为 0.95；这些数值不能作为同条件下性能提升的证据。",
-        fontsize=8.5,
+        0.03,
+        0.055,
+        "注：两版身份集合、留出测试集与标签审核口径不同，各自独立统计"
+        "（自动接受阈值均为 0.95），不构成同条件对比。",
+        fontsize=8.0,
+        color=MUTED,
     )
     return fig
 
@@ -145,121 +199,185 @@ def draw_threshold_outcomes(data):
     model = data["new"]
     metrics = model["metrics"]
     outcomes = metrics["outcomes"]
-    fig, axes = plt.subplots(2, 1, figsize=(6.4, 4.7))
-    fig.subplots_adjust(left=0.26, right=0.96, bottom=0.15, top=0.78, hspace=1.55)
-    fig.text(0.04, 0.97, f"606 身份模型｜{model['tag']}", va="top", fontsize=9.5)
+    fig, axes = plt.subplots(
+        2, 1, figsize=(7.3, 4.45), gridspec_kw={"height_ratios": [1.0, 1.25]}
+    )
+    fig.subplots_adjust(left=0.23, right=0.95, bottom=0.14, top=0.81, hspace=1.35)
+    add_header_pill(
+        fig,
+        0.03,
+        0.96,
+        f"606 身份模型（{model['tag']}）· 阈值 0.95 处置分解",
+        fill="#F3F5F9",
+        edge=SLATE_BORDER,
+    )
     first, second = axes
     categories = [
-        (outcomes["accepted_correct"], "正确自动返回", GREEN, ""),
-        (outcomes["accepted_wrong"], "自动误接受", RED, "xxx"),
-        (metrics["review"], "需复核", AMBER, "///"),
+        (outcomes["accepted_correct"], "正确自动接受", TEAL_MID),
+        (outcomes["accepted_wrong"], "误接受", RED),
+        (metrics["review"], "转人工复核", AMBER),
     ]
-    left = 0
+    left = 0.0
     handles, labels = [], []
-    for count, name, color, hatch in categories:
+    for count, name, color in categories:
         share = 100 * count / metrics["samples"]
-        first.barh(
-            0,
-            share,
-            left=left,
-            color=color,
-            edgecolor="white",
-            linewidth=0,
-            hatch=hatch,
-            height=0.5,
-        )
+        first.barh(0, share, left=left, color=color, edgecolor=PLUM, linewidth=1.3, height=0.52)
         left += share
-        handles.append(Patch(facecolor=color, edgecolor="white", hatch=hatch))
-        labels.append(f"{name}\n{count:,}（{share:.2f}%）")
+        handles.append(Patch(facecolor=color, edgecolor=PLUM, linewidth=1.2))
+        labels.append(f"{name}: {count:,} ({share:.2f}%)")
+    first.text(
+        48.0,
+        0,
+        f"正确自动接受  {outcomes['accepted_correct']:,} / {metrics['samples']:,} (97.93%)",
+        va="center",
+        ha="center",
+        fontsize=8.8,
+        fontweight="bold",
+        color="white",
+    )
     error_center = (
         100 * (outcomes["accepted_correct"] + outcomes["accepted_wrong"] / 2) / metrics["samples"]
     )
     first.annotate(
-        "误接受 15 张（0.17%）",
-        xy=(error_center, 0.25),
-        xytext=(69, 0.48),
-        fontsize=8.5,
+        "误接受 15 张 (0.17%)",
+        xy=(error_center, 0.28),
+        xytext=(70, 0.62),
+        fontsize=8.6,
+        fontweight="bold",
         color=RED,
-        arrowprops={"arrowstyle": "-", "color": RED, "linewidth": 0.65},
+        arrowprops={"arrowstyle": "-|>", "color": RED, "linewidth": 1.6, "mutation_scale": 12},
     )
-    first.set(xlim=(0, 100), ylim=(-0.6, 0.6), yticks=[], xticks=[0, 20, 40, 60, 80, 100])
-    first.set_xlabel("占全部测试人脸的比例 / %")
-    first.text(-0.31, 1.48, "(a) 全部测试人脸的处置（N=8,759）", transform=first.transAxes)
-    first.legend(
+    first.set(xlim=(0, 100), ylim=(-0.55, 0.78), yticks=[], xticks=[0, 20, 40, 60, 80, 100])
+    first.set_xlabel("占全部留出测试人脸的比例 (%)", color=INK)
+    first.text(
+        -0.25,
+        1.18,
+        f"a  全部留出测试人脸处置 (n = {metrics['samples']:,})",
+        transform=first.transAxes,
+        fontsize=9.5,
+        fontweight="bold",
+    )
+    leg = first.legend(
         handles,
         labels,
         loc="upper center",
-        bbox_to_anchor=(0.45, -0.55),
+        bbox_to_anchor=(0.48, -0.56),
         ncol=3,
         columnspacing=1.1,
         handlelength=1.1,
         handletextpad=0.45,
+        facecolor="#F8F9FB",
+        edgecolor="#1F2937",
+        framealpha=1.0,
     )
+    leg.get_frame().set_linestyle("--")
+    leg.get_frame().set_linewidth(1.3)
     axes_style(first, horizontal=True)
+
     errors = [outcomes["accepted_wrong"], outcomes["review_wrong"]]
     second.barh(
         [0, 1],
-        errors,
-        height=0.5,
-        color=[RED, AMBER],
-        edgecolor="white",
-        linewidth=0.7,
-        hatch="///",
+        [54, 54],
+        height=0.52,
+        color=TRACK,
+        edgecolor=SLATE_BORDER,
+        linewidth=1.1,
+        linestyle="--",
+        zorder=1,
+    )
+    second.barh(
+        [0, 1], errors, height=0.52, color=[RED, AMBER], edgecolor=PLUM, lw=1.35, zorder=2
     )
     for i, count in enumerate(errors):
-        second.text(count + 0.7, i, f"{count} / 54（{100 * count / 54:.2f}%）", va="center")
+        second.text(
+            count + 1.1,
+            i,
+            f"{count} / 54  ({100 * count / 54:.2f}%)",
+            va="center",
+            ha="left",
+            fontsize=9.0,
+            fontweight="bold",
+            color=INK,
+            zorder=3,
+        )
     second.set(
         yticks=[0, 1],
-        yticklabels=["自动接受的错误", "需复核的错误"],
-        xlim=(0, 54),
+        yticklabels=["自动接受中的错误", "转复核拦截的错误"],
+        xlim=(0, 56),
         xticks=[0, 10, 20, 30, 40, 50],
     )
     second.invert_yaxis()
-    second.set_xlabel("Top-1 错误人脸数 / 张")
-    second.text(-0.31, 1.35, "(b) 54 张 Top-1 错误人脸中的处置", transform=second.transAxes)
+    second.set_xlabel("Top-1 错误人脸数 (张)", color=INK)
+    second.text(
+        -0.25,
+        1.14,
+        "b  54 张 Top-1 错误人脸的阈值拦截情况",
+        transform=second.transAxes,
+        fontsize=9.5,
+        fontweight="bold",
+    )
     axes_style(second, horizontal=True)
-    fig.text(0.04, 0.025, "复核只表示需要人工检查，不代表这些错误已被人工纠正。", fontsize=8.5)
+    fig.text(
+        0.03,
+        0.02,
+        "注：转复核仅代表系统触发人工复核，不代表错误已被人工纠正。",
+        fontsize=8.0,
+        color=MUTED,
+    )
     return fig
 
 
 def draw_sample_support(data):
     support = data["new_support"]
-    fig, axes = plt.subplots(1, 2, figsize=(6.4, 4.3))
-    fig.subplots_adjust(left=0.10, right=0.97, bottom=0.36, top=0.79, wspace=0.28)
-    fig.text(0.035, 0.97, f"606 身份模型｜{data['new']['tag']}", va="top", fontsize=9.5)
+    fig, axes = plt.subplots(1, 2, figsize=(7.3, 4.05))
+    fig.subplots_adjust(left=0.09, right=0.98, bottom=0.28, top=0.75, wspace=0.22)
+    add_header_pill(
+        fig,
+        0.03,
+        0.96,
+        f"606 身份模型（{data['new']['tag']}）· 单身份样本量分布",
+        fill="#F3F5F9",
+        edge=SLATE_BORDER,
+    )
     ymax = 25 * math.ceil(max(max(support["fit_histogram"]), max(support["test_histogram"])) / 25)
-    for index, (name, color, hatch) in enumerate([("fit", BLUE, ""), ("test", GREEN, "///")]):
+    panels = [
+        ("fit", TEAL_DEEP, "a  实际拟合样本 (中位数 49 张)"),
+        ("test", TEAL_MID, "b  留出测试样本 (中位数 8 张)"),
+    ]
+    for index, (name, color, subtitle) in enumerate(panels):
         ax = axes[index]
         labels, counts = support[name + "_bin_labels"], support[name + "_histogram"]
         positions = np.arange(len(labels))
         ax.bar(
-            positions,
-            counts,
-            color=color,
-            edgecolor="white",
-            linewidth=0.5,
-            hatch=hatch,
-            width=0.75,
+            positions, counts, color=color, edgecolor=PLUM, linewidth=1.25, width=0.68, zorder=2
         )
-        for position, count in zip(positions, counts, strict=True):
-            ax.text(position, count + 3, str(count), ha="center", fontsize=8.5)
-        ax.set(xticks=positions, xticklabels=labels, ylim=(0, ymax + 15))
-        ax.tick_params(axis="x", labelrotation=45, labelsize=8)
-        ax.set_ylabel("身份数")
-        ax.set_xlabel("每个身份的人脸数 / 张")
-        ax.text(
-            0,
-            1.13,
-            "(a) 实际拟合样本" if index == 0 else "(b) 留出测试样本",
-            transform=ax.transAxes,
-        )
+        for pos, count in zip(positions, counts, strict=True):
+            ax.text(
+                pos,
+                count + 4.0,
+                str(count),
+                ha="center",
+                va="bottom",
+                fontsize=8.6,
+                fontweight="bold",
+                color=INK,
+            )
+        ax.set(xticks=positions, xticklabels=labels, ylim=(0, ymax + 20))
+        ax.tick_params(axis="x", labelrotation=35, labelsize=8.2)
+        if index == 0:
+            ax.set_ylabel("身份数 (个)", color=INK)
+        ax.set_xlabel("每个身份的人脸数区间 (张)", color=INK)
+        ax.text(0.0, 1.07, subtitle, transform=ax.transAxes, fontsize=9.3, fontweight="bold")
         axes_style(ax)
-    fig.text(0.035, 0.11, "每人拟合样本中位数：49 张；每人测试样本中位数：8 张。", fontsize=8.5)
+    # Keep FancyBboxPatch imported cleanly for consistent rounded primitives
+    _ = FancyBboxPatch
     fig.text(
+        0.03,
         0.035,
-        0.035,
-        "208 / 606 个身份的测试样本不超过 5 张，个别身份的稳定性证据有限。",
-        fontsize=8.5,
+        "注：208 / 606 个身份（34.32%）的测试样本不超过 5 张，"
+        "个别少样本身份的稳定性仍需更多独立来源样本验证。",
+        fontsize=8.0,
+        color=MUTED,
     )
     return fig
 
@@ -278,7 +396,7 @@ def export(fig, name, output, fonts):
     for extension in ("png", "pdf", "svg"):
         path = output / f"{name}.{extension}"
         fig.savefig(
-            path, dpi=400, bbox_inches="tight", pad_inches=0.06, transparent=extension == "svg"
+            path, dpi=400, bbox_inches="tight", pad_inches=0.08, transparent=extension == "svg"
         )
         outputs[extension] = {
             "file": path.name,

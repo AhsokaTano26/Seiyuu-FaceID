@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="442.368031pt" height="299.934203pt" viewBox="0 0 442.368031 299.934203" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="515.179281pt" height="283.52pt" viewBox="0 0 515.179281 283.52" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-03T09:06:10.186767</dc:date>
+    <dc:date>2026-12-09T22:32:00.816521</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,21 +21,21 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 299.934203 
-L 442.368031 299.934203 
-L 442.368031 0 
+   <path d="M 0 283.52 
+L 515.179281 283.52 
+L 515.179281 0 
 L 0 0 
-L 0 299.934203 
+L 0 283.52 
 z
 " style="fill: none"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 37.152031 193.176 
-L 212.98361 193.176 
-L 212.98361 60.048 
-L 37.152031 60.048 
-L 37.152031 193.176 
+    <path d="M 41.635281 204.048 
+L 252.348795 204.048 
+L 252.348795 66.996 
+L 41.635281 66.996 
+L 41.635281 204.048 
 z
 " style="fill: none"/>
    </g>
@@ -43,271 +43,271 @@ z
     <g id="xtick_1">
      <g id="line2d_1">
       <defs>
-       <path id="mb512b550f3" d="M 0 0 
+       <path id="m6c0b3ec0a6" d="M 0 0 
 L 0 3.5 
-" style="stroke: #263746; stroke-width: 0.8"/>
+" style="stroke: #4b5563; stroke-width: 1.1"/>
       </defs>
       <g>
-       <use xlink:href="#mb512b550f3" x="52.878903" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="59.693589" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(49.995233 212.58926) rotate(-45)">1–9</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(55.829748 223.388889) rotate(-35)">1–9</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#mb512b550f3" x="73.504308" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="84.636003" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(67.792211 218.246114) rotate(-45)">10–24</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(76.672664 229.129887) rotate(-35)">10–24</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#mb512b550f3" x="94.129713" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="109.578417" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(88.417616 218.246114) rotate(-45)">25–49</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(101.07719 229.883154) rotate(-35)">25–49</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#mb512b550f3" x="114.755118" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="134.520831" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_4">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(109.043021 218.246114) rotate(-45)">50–99</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(126.019604 229.883154) rotate(-35)">50–99</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#mb512b550f3" x="135.380523" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="159.463245" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_5">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(126.839999 223.902968) rotate(-45)">100–199</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(147.938297 234.117618) rotate(-35)">100–199</text>
      </g>
     </g>
     <g id="xtick_6">
      <g id="line2d_6">
       <g>
-       <use xlink:href="#mb512b550f3" x="156.005928" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="184.405659" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_6">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(147.465404 223.902968) rotate(-45)">200–499</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(171.804934 235.624152) rotate(-35)">200–499</text>
      </g>
     </g>
     <g id="xtick_7">
      <g id="line2d_7">
       <g>
-       <use xlink:href="#mb512b550f3" x="176.631334" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="209.348073" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_7">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(168.09081 223.902968) rotate(-45)">500–999</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(196.747348 235.624152) rotate(-35)">500–999</text>
      </g>
     </g>
     <g id="xtick_8">
      <g id="line2d_8">
       <g>
-       <use xlink:href="#mb512b550f3" x="197.256739" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="234.290487" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_8">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(191.363888 218.607622) rotate(-45)">1000+</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(226.195956 229.313611) rotate(-35)">1000+</text>
      </g>
     </g>
     <g id="text_9">
-     <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="125.067821" y="235.51988" transform="rotate(-0 125.067821 235.51988)">每个身份的人脸数 / 张</text>
+     <text style="font-size: 9.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="146.992038" y="248.757864" transform="rotate(-0 146.992038 248.757864)">每个身份的人脸数区间 (张)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_9">
-      <path d="M 37.152031 193.176 
-L 212.98361 193.176 
-" clip-path="url(#p0992c06124)" style="fill: none; stroke: #e1e6e9; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 41.635281 204.048 
+L 252.348795 204.048 
+" clip-path="url(#pa0dece5626)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #dce3ec; stroke-opacity: 0.85; stroke-width: 0.8"/>
      </g>
      <g id="line2d_10">
       <defs>
-       <path id="m3edcf15dfe" d="M 0 0 
+       <path id="m221d4a2943" d="M 0 0 
 L -3.5 0 
-" style="stroke: #263746; stroke-width: 0.8"/>
+" style="stroke: #111827; stroke-width: 1.1"/>
       </defs>
       <g>
-       <use xlink:href="#m3edcf15dfe" x="37.152031" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m221d4a2943" x="41.635281" y="204.048" style="fill: #111827; stroke: #111827; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: end; fill: #263746" x="30.152031" y="196.300687" transform="rotate(-0 30.152031 196.300687)">0</text>
+      <text style="font-size: 9px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: end; fill: #111827" x="34.635281" y="207.583312" transform="rotate(-0 34.635281 207.583312)">0</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_11">
-      <path d="M 37.152031 158.142316 
-L 212.98361 158.142316 
-" clip-path="url(#p0992c06124)" style="fill: none; stroke: #e1e6e9; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 41.635281 168.906462 
+L 252.348795 168.906462 
+" clip-path="url(#pa0dece5626)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #dce3ec; stroke-opacity: 0.85; stroke-width: 0.8"/>
      </g>
      <g id="line2d_12">
       <g>
-       <use xlink:href="#m3edcf15dfe" x="37.152031" y="158.142316" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m221d4a2943" x="41.635281" y="168.906462" style="fill: #111827; stroke: #111827; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: end; fill: #263746" x="30.152031" y="161.267003" transform="rotate(-0 30.152031 161.267003)">50</text>
+      <text style="font-size: 9px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: end; fill: #111827" x="34.635281" y="172.441774" transform="rotate(-0 34.635281 172.441774)">50</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_13">
-      <path d="M 37.152031 123.108632 
-L 212.98361 123.108632 
-" clip-path="url(#p0992c06124)" style="fill: none; stroke: #e1e6e9; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 41.635281 133.764923 
+L 252.348795 133.764923 
+" clip-path="url(#pa0dece5626)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #dce3ec; stroke-opacity: 0.85; stroke-width: 0.8"/>
      </g>
      <g id="line2d_14">
       <g>
-       <use xlink:href="#m3edcf15dfe" x="37.152031" y="123.108632" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m221d4a2943" x="41.635281" y="133.764923" style="fill: #111827; stroke: #111827; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: end; fill: #263746" x="30.152031" y="126.233319" transform="rotate(-0 30.152031 126.233319)">100</text>
+      <text style="font-size: 9px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: end; fill: #111827" x="34.635281" y="137.300236" transform="rotate(-0 34.635281 137.300236)">100</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_15">
-      <path d="M 37.152031 88.074947 
-L 212.98361 88.074947 
-" clip-path="url(#p0992c06124)" style="fill: none; stroke: #e1e6e9; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 41.635281 98.623385 
+L 252.348795 98.623385 
+" clip-path="url(#pa0dece5626)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #dce3ec; stroke-opacity: 0.85; stroke-width: 0.8"/>
      </g>
      <g id="line2d_16">
       <g>
-       <use xlink:href="#m3edcf15dfe" x="37.152031" y="88.074947" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m221d4a2943" x="41.635281" y="98.623385" style="fill: #111827; stroke: #111827; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_13">
-      <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: end; fill: #263746" x="30.152031" y="91.199635" transform="rotate(-0 30.152031 91.199635)">150</text>
+      <text style="font-size: 9px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: end; fill: #111827" x="34.635281" y="102.158697" transform="rotate(-0 34.635281 102.158697)">150</text>
      </g>
     </g>
     <g id="text_14">
-     <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="10.726875" y="126.612" transform="rotate(-90 10.726875 126.612)">身份数</text>
+     <text style="font-size: 9.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="12.98775" y="135.522" transform="rotate(-90 12.98775 135.522)">身份数 (个)</text>
     </g>
    </g>
    <g id="patch_3">
-    <path d="M 45.144376 193.176 
-L 60.61343 193.176 
-L 60.61343 182.665895 
-L 45.144376 182.665895 
+    <path d="M 51.213168 204.048 
+L 68.17401 204.048 
+L 68.17401 193.505538 
+L 51.213168 193.505538 
 z
-" clip-path="url(#p0992c06124)" style="fill: #456d90; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa0dece5626)" style="fill: #127494; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 65.769781 193.176 
-L 81.238835 193.176 
-L 81.238835 95.081684 
-L 65.769781 95.081684 
+    <path d="M 76.155582 204.048 
+L 93.116424 204.048 
+L 93.116424 105.651692 
+L 76.155582 105.651692 
 z
-" clip-path="url(#p0992c06124)" style="fill: #456d90; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa0dece5626)" style="fill: #127494; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 86.395186 193.176 
-L 101.86424 193.176 
-L 101.86424 87.374274 
-L 86.395186 87.374274 
+    <path d="M 101.097996 204.048 
+L 118.058838 204.048 
+L 118.058838 97.920554 
+L 101.097996 97.920554 
 z
-" clip-path="url(#p0992c06124)" style="fill: #456d90; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa0dece5626)" style="fill: #127494; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 107.020591 193.176 
-L 122.489645 193.176 
-L 122.489645 76.163495 
-L 107.020591 76.163495 
+    <path d="M 126.04041 204.048 
+L 143.001252 204.048 
+L 143.001252 86.675262 
+L 126.04041 86.675262 
 z
-" clip-path="url(#p0992c06124)" style="fill: #456d90; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa0dece5626)" style="fill: #127494; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 127.645996 193.176 
-L 143.11505 193.176 
-L 143.11505 136.421432 
-L 127.645996 136.421432 
+    <path d="M 150.982824 204.048 
+L 167.943666 204.048 
+L 167.943666 147.118708 
+L 150.982824 147.118708 
 z
-" clip-path="url(#p0992c06124)" style="fill: #456d90; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa0dece5626)" style="fill: #127494; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
-    <path d="M 148.271402 193.176 
-L 163.740455 193.176 
-L 163.740455 162.346358 
-L 148.271402 162.346358 
+    <path d="M 175.925238 204.048 
+L 192.88608 204.048 
+L 192.88608 173.123446 
+L 175.925238 173.123446 
 z
-" clip-path="url(#p0992c06124)" style="fill: #456d90; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa0dece5626)" style="fill: #127494; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 168.896807 193.176 
-L 184.365861 193.176 
-L 184.365861 188.971958 
-L 168.896807 188.971958 
+    <path d="M 200.867652 204.048 
+L 217.828494 204.048 
+L 217.828494 199.831015 
+L 200.867652 199.831015 
 z
-" clip-path="url(#p0992c06124)" style="fill: #456d90; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa0dece5626)" style="fill: #127494; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
-    <path d="M 189.522212 193.176 
-L 204.991266 193.176 
-L 204.991266 191.774653 
-L 189.522212 191.774653 
+    <path d="M 225.810066 204.048 
+L 242.770908 204.048 
+L 242.770908 202.642338 
+L 225.810066 202.642338 
 z
-" clip-path="url(#p0992c06124)" style="fill: #456d90; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa0dece5626)" style="fill: #127494; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
-    <path d="M 37.152031 193.176 
-L 37.152031 60.048 
-" style="fill: none; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 41.635281 204.048 
+L 41.635281 66.996 
+" style="fill: none; stroke: #3b4a5e; stroke-width: 1.2; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_12">
-    <path d="M 37.152031 193.176 
-L 212.98361 193.176 
-" style="fill: none; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 41.635281 204.048 
+L 252.348795 204.048 
+" style="fill: none; stroke: #3b4a5e; stroke-width: 1.2; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_15">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="52.878903" y="180.563874" transform="rotate(-0 52.878903 180.563874)">15</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="59.693589" y="188.253965" transform="rotate(-0 59.693589 188.253965)">15</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="73.504308" y="92.979663" transform="rotate(-0 73.504308 92.979663)">140</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="84.636003" y="100.400119" transform="rotate(-0 84.636003 100.400119)">140</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="94.129713" y="85.272253" transform="rotate(-0 94.129713 85.272253)">151</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="109.578417" y="92.668981" transform="rotate(-0 109.578417 92.668981)">151</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="114.755118" y="74.061474" transform="rotate(-0 114.755118 74.061474)">167</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="134.520831" y="81.423688" transform="rotate(-0 134.520831 81.423688)">167</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="135.380523" y="134.319411" transform="rotate(-0 135.380523 134.319411)">81</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="159.463245" y="141.867135" transform="rotate(-0 159.463245 141.867135)">81</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="156.005928" y="160.244337" transform="rotate(-0 156.005928 160.244337)">44</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="184.405659" y="167.871873" transform="rotate(-0 184.405659 167.871873)">44</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="176.631334" y="186.869937" transform="rotate(-0 176.631334 186.869937)">6</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="209.348073" y="194.579442" transform="rotate(-0 209.348073 194.579442)">6</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="197.256739" y="189.672632" transform="rotate(-0 197.256739 189.672632)">2</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="234.290487" y="197.390765" transform="rotate(-0 234.290487 197.390765)">2</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: start; fill: #263746" x="37.152031" y="42.74136" transform="rotate(-0 37.152031 42.74136)">(a) 实际拟合样本</text>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: start; fill: #111827" x="41.635281" y="57.40236" transform="rotate(-0 41.635281 57.40236)">a  实际拟合样本 (中位数 49 张)</text>
    </g>
   </g>
   <g id="axes_2">
    <g id="patch_13">
-    <path d="M 262.216452 193.176 
-L 438.048031 193.176 
-L 438.048031 60.048 
-L 262.216452 60.048 
-L 262.216452 193.176 
+    <path d="M 298.705768 204.048 
+L 509.419281 204.048 
+L 509.419281 66.996 
+L 298.705768 66.996 
+L 298.705768 204.048 
 z
 " style="fill: none"/>
    </g>
@@ -315,293 +315,256 @@ z
     <g id="xtick_9">
      <g id="line2d_17">
       <g>
-       <use xlink:href="#mb512b550f3" x="279.08918" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="318.0336" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_24">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(276.20551 212.58926) rotate(-45)">1–2</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(314.169758 223.388889) rotate(-35)">1–2</text>
      </g>
     </g>
     <g id="xtick_10">
      <g id="line2d_18">
       <g>
-       <use xlink:href="#mb512b550f3" x="302.7702" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="346.709908" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_25">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(299.88653 212.58926) rotate(-45)">3–5</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(342.308178 224.142156) rotate(-35)">3–5</text>
      </g>
     </g>
     <g id="xtick_11">
      <g id="line2d_19">
       <g>
-       <use xlink:href="#mb512b550f3" x="326.451221" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="375.386216" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_26">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(322.153338 215.417687) rotate(-45)">6–10</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(369.472626 226.259388) rotate(-35)">6–10</text>
      </g>
     </g>
     <g id="xtick_12">
      <g id="line2d_20">
       <g>
-       <use xlink:href="#mb512b550f3" x="350.132242" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="404.062524" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_27">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(344.526211 218.033982) rotate(-45)">11–20</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(396.637074 228.37662) rotate(-35)">11–20</text>
      </g>
     </g>
     <g id="xtick_13">
      <g id="line2d_21">
       <g>
-       <use xlink:href="#mb512b550f3" x="373.813263" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="432.738833" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_28">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(368.101166 218.246114) rotate(-45)">21–50</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(424.775494 229.129887) rotate(-35)">21–50</text>
      </g>
     </g>
     <g id="xtick_14">
      <g id="line2d_22">
       <g>
-       <use xlink:href="#mb512b550f3" x="397.494283" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="461.415141" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_29">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(390.367973 221.074541) rotate(-45)">51–100</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(451.939942 231.247119) rotate(-35)">51–100</text>
      </g>
     </g>
     <g id="xtick_15">
      <g id="line2d_23">
       <g>
-       <use xlink:href="#mb512b550f3" x="421.175304" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m6c0b3ec0a6" x="490.091449" y="204.048" style="fill: #4b5563; stroke: #4b5563; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_30">
-      <text style="font-size: 8px; font-family: 'Times New Roman', 'SimSun'; fill: #263746" transform="translate(416.696666 215.779195) rotate(-45)">101+</text>
+      <text style="font-size: 8.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; fill: #4b5563" transform="translate(484.584556 225.689844) rotate(-35)">101+</text>
      </g>
     </g>
     <g id="text_31">
-     <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="350.132242" y="232.691452" transform="rotate(-0 350.132242 232.691452)">每个身份的人脸数 / 张</text>
+     <text style="font-size: 9.2px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="404.062524" y="244.380831" transform="rotate(-0 404.062524 244.380831)">每个身份的人脸数区间 (张)</text>
     </g>
    </g>
    <g id="matplotlib.axis_4">
     <g id="ytick_5">
      <g id="line2d_24">
-      <path d="M 262.216452 193.176 
-L 438.048031 193.176 
-" clip-path="url(#pdb71763a5f)" style="fill: none; stroke: #e1e6e9; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 298.705768 204.048 
+L 509.419281 204.048 
+" clip-path="url(#p7a3d2fb867)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #dce3ec; stroke-opacity: 0.85; stroke-width: 0.8"/>
      </g>
      <g id="line2d_25">
       <g>
-       <use xlink:href="#m3edcf15dfe" x="262.216452" y="193.176" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m221d4a2943" x="298.705768" y="204.048" style="fill: #111827; stroke: #111827; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_32">
-      <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: end; fill: #263746" x="255.216452" y="196.300687" transform="rotate(-0 255.216452 196.300687)">0</text>
+      <text style="font-size: 9px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: end; fill: #111827" x="291.705768" y="207.583312" transform="rotate(-0 291.705768 207.583312)">0</text>
      </g>
     </g>
     <g id="ytick_6">
      <g id="line2d_26">
-      <path d="M 262.216452 158.142316 
-L 438.048031 158.142316 
-" clip-path="url(#pdb71763a5f)" style="fill: none; stroke: #e1e6e9; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 298.705768 168.906462 
+L 509.419281 168.906462 
+" clip-path="url(#p7a3d2fb867)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #dce3ec; stroke-opacity: 0.85; stroke-width: 0.8"/>
      </g>
      <g id="line2d_27">
       <g>
-       <use xlink:href="#m3edcf15dfe" x="262.216452" y="158.142316" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m221d4a2943" x="298.705768" y="168.906462" style="fill: #111827; stroke: #111827; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_33">
-      <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: end; fill: #263746" x="255.216452" y="161.267003" transform="rotate(-0 255.216452 161.267003)">50</text>
+      <text style="font-size: 9px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: end; fill: #111827" x="291.705768" y="172.441774" transform="rotate(-0 291.705768 172.441774)">50</text>
      </g>
     </g>
     <g id="ytick_7">
      <g id="line2d_28">
-      <path d="M 262.216452 123.108632 
-L 438.048031 123.108632 
-" clip-path="url(#pdb71763a5f)" style="fill: none; stroke: #e1e6e9; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 298.705768 133.764923 
+L 509.419281 133.764923 
+" clip-path="url(#p7a3d2fb867)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #dce3ec; stroke-opacity: 0.85; stroke-width: 0.8"/>
      </g>
      <g id="line2d_29">
       <g>
-       <use xlink:href="#m3edcf15dfe" x="262.216452" y="123.108632" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m221d4a2943" x="298.705768" y="133.764923" style="fill: #111827; stroke: #111827; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_34">
-      <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: end; fill: #263746" x="255.216452" y="126.233319" transform="rotate(-0 255.216452 126.233319)">100</text>
+      <text style="font-size: 9px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: end; fill: #111827" x="291.705768" y="137.300236" transform="rotate(-0 291.705768 137.300236)">100</text>
      </g>
     </g>
     <g id="ytick_8">
      <g id="line2d_30">
-      <path d="M 262.216452 88.074947 
-L 438.048031 88.074947 
-" clip-path="url(#pdb71763a5f)" style="fill: none; stroke: #e1e6e9; stroke-width: 0.5; stroke-linecap: square"/>
+      <path d="M 298.705768 98.623385 
+L 509.419281 98.623385 
+" clip-path="url(#p7a3d2fb867)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #dce3ec; stroke-opacity: 0.85; stroke-width: 0.8"/>
      </g>
      <g id="line2d_31">
       <g>
-       <use xlink:href="#m3edcf15dfe" x="262.216452" y="88.074947" style="fill: #263746; stroke: #263746; stroke-width: 0.8"/>
+       <use xlink:href="#m221d4a2943" x="298.705768" y="98.623385" style="fill: #111827; stroke: #111827; stroke-width: 1.1"/>
       </g>
      </g>
      <g id="text_35">
-      <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: end; fill: #263746" x="255.216452" y="91.199635" transform="rotate(-0 255.216452 91.199635)">150</text>
+      <text style="font-size: 9px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: end; fill: #111827" x="291.705768" y="102.158697" transform="rotate(-0 291.705768 102.158697)">150</text>
      </g>
-    </g>
-    <g id="text_36">
-     <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="235.791296" y="126.612" transform="rotate(-90 235.791296 126.612)">身份数</text>
     </g>
    </g>
    <g id="patch_14">
-    <path d="M 270.208797 193.176 
-L 287.969562 193.176 
-L 287.969562 155.339621 
-L 270.208797 155.339621 
+    <path d="M 308.283655 204.048 
+L 327.783544 204.048 
+L 327.783544 166.095138 
+L 308.283655 166.095138 
 z
-" clip-path="url(#pdb71763a5f)" style="fill: url(#h4e2fc15f68); stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7a3d2fb867)" style="fill: #58a6a3; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
-    <path d="M 293.889818 193.176 
-L 311.650583 193.176 
-L 311.650583 85.272253 
-L 293.889818 85.272253 
+    <path d="M 336.959963 204.048 
+L 356.459853 204.048 
+L 356.459853 95.812062 
+L 336.959963 95.812062 
 z
-" clip-path="url(#pdb71763a5f)" style="fill: url(#h4e2fc15f68); stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7a3d2fb867)" style="fill: #58a6a3; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
-    <path d="M 317.570838 193.176 
-L 335.331604 193.176 
-L 335.331604 91.578316 
-L 317.570838 91.578316 
+    <path d="M 365.636271 204.048 
+L 385.136161 204.048 
+L 385.136161 102.137538 
+L 365.636271 102.137538 
 z
-" clip-path="url(#pdb71763a5f)" style="fill: url(#h4e2fc15f68); stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7a3d2fb867)" style="fill: #58a6a3; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
-    <path d="M 341.251859 193.176 
-L 359.012625 193.176 
-L 359.012625 93.680337 
-L 341.251859 93.680337 
+    <path d="M 394.31258 204.048 
+L 413.812469 204.048 
+L 413.812469 104.246031 
+L 394.31258 104.246031 
 z
-" clip-path="url(#pdb71763a5f)" style="fill: url(#h4e2fc15f68); stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7a3d2fb867)" style="fill: #58a6a3; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_18">
-    <path d="M 364.93288 193.176 
-L 382.693645 193.176 
-L 382.693645 130.115368 
-L 364.93288 130.115368 
+    <path d="M 422.988888 204.048 
+L 442.488778 204.048 
+L 442.488778 140.793231 
+L 422.988888 140.793231 
 z
-" clip-path="url(#pdb71763a5f)" style="fill: url(#h4e2fc15f68); stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7a3d2fb867)" style="fill: #58a6a3; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_19">
-    <path d="M 388.6139 193.176 
-L 406.374666 193.176 
-L 406.374666 182.665895 
-L 388.6139 182.665895 
+    <path d="M 451.665196 204.048 
+L 471.165086 204.048 
+L 471.165086 193.505538 
+L 451.665196 193.505538 
 z
-" clip-path="url(#pdb71763a5f)" style="fill: url(#h4e2fc15f68); stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7a3d2fb867)" style="fill: #58a6a3; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_20">
-    <path d="M 412.294921 193.176 
-L 430.055687 193.176 
-L 430.055687 188.971958 
-L 412.294921 188.971958 
+    <path d="M 480.341505 204.048 
+L 499.841394 204.048 
+L 499.841394 199.831015 
+L 480.341505 199.831015 
 z
-" clip-path="url(#pdb71763a5f)" style="fill: url(#h4e2fc15f68); stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7a3d2fb867)" style="fill: #58a6a3; stroke: #4a2545; stroke-width: 1.25; stroke-linejoin: miter"/>
    </g>
    <g id="patch_21">
-    <path d="M 262.216452 193.176 
-L 262.216452 60.048 
-" style="fill: none; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 298.705768 204.048 
+L 298.705768 66.996 
+" style="fill: none; stroke: #3b4a5e; stroke-width: 1.2; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_22">
-    <path d="M 262.216452 193.176 
-L 438.048031 193.176 
-" style="fill: none; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 298.705768 204.048 
+L 509.419281 204.048 
+" style="fill: none; stroke: #3b4a5e; stroke-width: 1.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="318.0336" y="160.843565" transform="rotate(-0 318.0336 160.843565)">54</text>
    </g>
    <g id="text_37">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="279.08918" y="153.2376" transform="rotate(-0 279.08918 153.2376)">54</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="346.709908" y="90.560488" transform="rotate(-0 346.709908 90.560488)">154</text>
    </g>
    <g id="text_38">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="302.7702" y="83.170232" transform="rotate(-0 302.7702 83.170232)">154</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="375.386216" y="96.885965" transform="rotate(-0 375.386216 96.885965)">145</text>
    </g>
    <g id="text_39">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="326.451221" y="89.476295" transform="rotate(-0 326.451221 89.476295)">145</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="404.062524" y="98.994458" transform="rotate(-0 404.062524 98.994458)">142</text>
    </g>
    <g id="text_40">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="350.132242" y="91.578316" transform="rotate(-0 350.132242 91.578316)">142</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="432.738833" y="135.541658" transform="rotate(-0 432.738833 135.541658)">90</text>
    </g>
    <g id="text_41">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="373.813263" y="128.013347" transform="rotate(-0 373.813263 128.013347)">90</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="461.415141" y="188.253965" transform="rotate(-0 461.415141 188.253965)">15</text>
    </g>
    <g id="text_42">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="397.494283" y="180.563874" transform="rotate(-0 397.494283 180.563874)">15</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: middle; fill: #111827" x="490.091449" y="194.579442" transform="rotate(-0 490.091449 194.579442)">6</text>
    </g>
    <g id="text_43">
-    <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: middle; fill: #263746" x="421.175304" y="186.869937" transform="rotate(-0 421.175304 186.869937)">6</text>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: start; fill: #111827" x="298.705768" y="57.40236" transform="rotate(-0 298.705768 57.40236)">b  留出测试样本 (中位数 8 张)</text>
    </g>
-   <g id="text_44">
-    <text style="font-size: 9px; font-family: 'Times New Roman', 'SimSun'; text-anchor: start; fill: #263746" x="262.216452" y="42.74136" transform="rotate(-0 262.216452 42.74136)">(b) 留出测试样本</text>
+  </g>
+  <g id="text_44">
+   <g id="patch_23">
+    <path d="M 10.099281 19.368 
+L 302.374281 19.368 
+Q 305.734281 19.368 305.734281 16.008 
+L 305.734281 5.76 
+Q 305.734281 2.4 302.374281 2.4 
+L 10.099281 2.4 
+Q 6.739281 2.4 6.739281 5.76 
+L 6.739281 16.008 
+Q 6.739281 19.368 10.099281 19.368 
+z
+" style="fill: #f3f5f9; stroke: #a4b0c4; stroke-width: 1.8; stroke-linejoin: miter"/>
    </g>
+   <text style="font-weight: 700; font-size: 9.6px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: start; fill: #111827" x="10.099281" y="13.284" transform="rotate(-0 10.099281 13.284)">606 身份模型（models-5cc19e9d5b1a30aa）· 单身份样本量分布</text>
   </g>
   <g id="text_45">
-   <text style="font-size: 9.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: start; fill: #263746" x="7.200031" y="11.082812" transform="rotate(-0 7.200031 11.082812)">606 身份模型｜models-5cc19e9d5b1a30aa</text>
-  </g>
-  <g id="text_46">
-   <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: start; fill: #263746" x="7.200031" y="270.576" transform="rotate(-0 7.200031 270.576)">每人拟合样本中位数：49 张；每人测试样本中位数：8 张。</text>
-  </g>
-  <g id="text_47">
-   <text style="font-size: 8.5px; font-family: 'Times New Roman', 'SimSun'; text-anchor: start; fill: #263746" x="7.200031" y="293.796" transform="rotate(-0 7.200031 293.796)">208 / 606 个身份的测试样本不超过 5 张，个别身份的稳定性证据有限。</text>
+   <text style="font-size: 8px; font-family: 'Comic Sans MS', 'Resource Han Rounded CN'; text-anchor: start; fill: #4b5563" x="10.099281" y="275.49" transform="rotate(-0 10.099281 275.49)">注：208 / 606 个身份（34.32%）的测试样本不超过 5 张，个别少样本身份的稳定性仍需更多独立来源样本验证。</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p0992c06124">
-   <rect x="37.152031" y="60.048" width="175.831579" height="133.128"/>
+  <clipPath id="pa0dece5626">
+   <rect x="41.635281" y="66.996" width="210.713514" height="137.052"/>
   </clipPath>
-  <clipPath id="pdb71763a5f">
-   <rect x="262.216452" y="60.048" width="175.831579" height="133.128"/>
+  <clipPath id="p7a3d2fb867">
+   <rect x="298.705768" y="66.996" width="210.713514" height="137.052"/>
   </clipPath>
- </defs>
- <defs>
-  <pattern id="h4e2fc15f68" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
-   <rect x="0" y="0" width="73" height="73" fill="#628575"/>
-   <path d="M -36 36 
-L 36 -36 
-M -32 40 
-L 40 -32 
-M -28 44 
-L 44 -28 
-M -24 48 
-L 48 -24 
-M -20 52 
-L 52 -20 
-M -16 56 
-L 56 -16 
-M -12 60 
-L 60 -12 
-M -8 64 
-L 64 -8 
-M -4 68 
-L 68 -4 
-M 0 72 
-L 72 0 
-M 4 76 
-L 76 4 
-M 8 80 
-L 80 8 
-M 12 84 
-L 84 12 
-M 16 88 
-L 88 16 
-M 20 92 
-L 92 20 
-M 24 96 
-L 96 24 
-M 28 100 
-L 100 28 
-M 32 104 
-L 104 32 
-M 36 108 
-L 108 36 
-" style="fill: #ffffff; stroke: #ffffff; stroke-width: 0.35; stroke-linecap: butt; stroke-linejoin: miter"/>
-  </pattern>
  </defs>
 </svg>

@@ -1,18 +1,20 @@
-# Independent Linux deployment bundle
+# Independent Linux Deployment Bundle
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-This directory contains trained models and configuration.
-GitHub Actions publishes the service image to `tano26/seiyuu-faceid`.
-At runtime, detection, alignment, and identity recognition all take place locally on the target server.
-Operation does not depend on the development computer, training photos, a host Python installation, PyPI, or external inference services.
-Preinstall Docker Engine and Docker Compose v2 on the server. The image architecture must match the server.
+This self-contained bundle includes verified models, configuration, and Docker Compose files. Once started, detection, alignment, and identity recognition run **100% locally on CPU** — no host Python, PyPI, development machine, or external API required.
+
+**Prerequisites**: Docker Engine + Docker Compose v2 (matching the image architecture: `linux/amd64` or `linux/arm64` from `tano26/seiyuu-faceid`).
+
+---
 
 <a id="启动"></a>
 
-## Start
+## 1. Quick Start
 
-Work in this directory. Verify every file before importing the image.
+Run all commands inside this extracted directory.
+
+### Verify & Configure `.env`
 
 ```bash
 sha256sum --check SHA256SUMS
@@ -20,81 +22,77 @@ cp .env.example .env
 chmod 600 .env
 ```
 
-Generate a key with `openssl rand -hex 32` and enter it after `SEIYUU_FACEID_API_KEY=` in `.env`.
-The default listener uses port 8000 on all server interfaces. Change the bind address and port in `.env` as needed.
-After the image is published, pull it and start the service.
+Generate a random API key with `openssl rand -hex 32` and set `SEIYUU_FACEID_API_KEY=` in `.env`. By default the service listens on `0.0.0.0:8000` (adjust `FACEID_BIND_ADDRESS` and `FACEID_PORT` in `.env` as needed).
+
+### Start the Service
+
+**Standard (pull image from Docker Hub):**
 
 ```bash
 docker compose pull --policy always
 docker compose up -d --wait --wait-timeout 180
 curl --fail http://127.0.0.1:8000/ready
+# Expected: {"status":"ready"}
 ```
 
-If initial model loading exceeds 180 seconds, inspect logs before increasing the wait timeout.
-The service downloads no dependencies or models at runtime.
-Compose disables automatic image pulls by default. Later starts and recreation require no Docker Hub connection.
-Only installation or updates explicitly use the pull command above.
-Both the host and container need read access to `models/` and `configs/default.yaml`.
-
-If packaging also included `image.tar`, the target server can start fully offline.
-Import the matching architecture's image with `docker load --input image.tar`, then run `docker compose up -d --pull never --wait --wait-timeout 180` without `docker compose pull`.
-Docker and Compose themselves must be preinstalled.
-Before updating, back up the image version in `.env`, then pull the new version and run `docker compose up -d`.
-
-<a id="远程调用"></a>
-
-## Remote calls
-
-Set client variables on the calling device, using the same key as the server's `.env`.
+**Fully Offline (if this bundle includes `image.tar`):**
 
 ```bash
-export FACEID_URL='http://服务器IP:8000'
-export FACEID_API_KEY='你填写的密钥'
-curl --fail-with-body "$FACEID_URL/v1/model" \
-  -H "Authorization: Bearer $FACEID_API_KEY"
-curl --fail-with-body "$FACEID_URL/v1/recognize" \
-  -H "Authorization: Bearer $FACEID_API_KEY" \
-  -F 'file=@photo.jpg'
+docker load --input image.tar
+docker compose up -d --pull never --wait --wait-timeout 180
+curl --fail http://127.0.0.1:8000/ready
 ```
 
-Allow callers to reach the selected port. Use an HTTPS reverse proxy for public services.
-See [API.md](../docs/API.md) for the complete interface. Online documentation is at `/docs`.
-The home test page is disabled by default.
-
-<a id="运维"></a>
-
-## Operations
-
-```bash
-docker compose ps
-docker compose logs --tail 100 faceid
-docker stats --no-stream
-docker compose down
-```
-
-Manual startup after a normal shutdown still requires `docker compose up -d`.
-A running service recovers from crashes or host reboots under the `unless-stopped` policy.
-Health checks mark failures, but `unhealthy` alone does not restart a container.
-After configuration changes, run `docker compose restart faceid`.
-After `.env` changes, run `docker compose up -d --force-recreate`.
-
-The service currently uses CPU inference and one worker.
-A standard test server can start with 2 cores and 4 GiB of memory for capacity planning.
-Minimum memory, latency, and throughput require measurement on the target server.
-Weights total approximately 417 MiB, which does not equal runtime memory usage.
-Images with multiple faces increase computation time.
-Existing weights support 50 trained identities, and migration requires no retraining.
-
-N150 + 8 GB Linux hosts can use the bundled CPU-saving configuration with a new image containing the corresponding code.
+**Intel N150 + 8 GB CPU-saving preset (optional):**
 
 ```bash
 docker compose -f compose.yaml -f compose.n150.yaml up -d --wait --wait-timeout 180
 ```
 
-This configuration keeps the original FP32 models and parallel dual backbones, with one thread per backbone and spinning disabled.
-Measure actual latency, CPU, and memory on the target host.
-See the [N150 guide](../docs/N150.md) for procedures.
+> [!NOTE]
+> - `compose.yaml` disables automatic image pulls (`pull_policy: never`), so restarts and recreations work offline. Only run `docker compose pull --policy always` during initial setup or upgrades.
+> - Both the host and container must have read access to `models/` and `configs/default.yaml`.
+> - If initial model loading exceeds 180 seconds, check `docker compose logs faceid` before increasing `--wait-timeout`.
 
-Configuration and models reside in this directory, so backing up the entire directory supports migration.
-The deployment contains local models. Store it within your intended access scope.
-See `models/selected/MODEL_CARD.md` and `manifest.json` for model sources and permitted use.
+---
+
+<a id="远程调用"></a>
+
+## 2. Test from a Client
+
+Use the same API key configured in `.env`:
+
+```bash
+export FACEID_URL='http://<server-ip>:8000'
+export FACEID_API_KEY='<your-api-key>'
+
+curl --fail-with-body "$FACEID_URL/v1/model" \
+  -H "Authorization: Bearer $FACEID_API_KEY"
+
+curl --fail-with-body "$FACEID_URL/v1/recognize" \
+  -H "Authorization: Bearer $FACEID_API_KEY" \
+  -F 'file=@photo.jpg'
+```
+
+Open the configured port in your firewall and use an **HTTPS reverse proxy** for public traffic. See [API.md](../docs/API.md) for all endpoints and error codes. Swagger UI is at `/docs`; the upload home page is disabled by default.
+
+---
+
+<a id="运维"></a>
+
+## 3. Operations & Migration
+
+| Task | Command |
+| --- | --- |
+| Status | `docker compose ps` |
+| Recent logs | `docker compose logs --tail 100 faceid` |
+| Live CPU / RAM | `docker stats --no-stream` |
+| Apply config / model changes | `docker compose restart faceid` |
+| Apply `.env` changes | `docker compose up -d --force-recreate` |
+| Upgrade image | Back up `FACEID_IMAGE` in `.env` → `docker compose pull --policy always && docker compose up -d` |
+| Stop service | `docker compose down` |
+
+- **Capacity**: Runs CPU-only with 1 worker; 2 cores / 4 GiB RAM is a planning starting point (~417 MiB weights on disk, runtime memory higher). Multi-face photos take longer.
+- **Intel N150 preset**: Keeps FP32 weights and parallel dual backbones with 1 thread per backbone and spinning disabled; see the [N150 Guide](../docs/N150.md).
+- **Recovery**: `unless-stopped` restarts on crashes or host reboots (`unhealthy` status alone does not trigger a restart).
+- **Backup & Terms**: Back up this entire directory to migrate. Keep local models within your intended access scope; see `models/selected/MODEL_CARD.md` and `manifest.json` for upstream sources and terms.

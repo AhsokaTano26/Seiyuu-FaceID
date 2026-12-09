@@ -1,13 +1,18 @@
-# 模型发布输入
+# 模型 Release 输入元数据
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-`model-source.json` 固定可下载的模型专用归档、整体 SHA-256，以及每个允许成员的摘要和大小。`training.json` 是核实该分类头实际使用的冻结训练、验证记录后导出的公开汇总，与分类头 SHA-256 及内置姓名顺序绑定。
+本目录存放用于驱动 CI 模型校验与 GitHub Release 发布的公开内容寻址元数据：
 
-CI 根据这些输入生成模型专用 Release。应用部署归档交付至 Actions Artifacts，容器镜像交付至 Docker Hub。当前来源固定为历史 v0.1.0 的模型归档，整个归档和成员摘要均已核对。
+| 文件 | 用途 |
+| --- | --- |
+| `model-source.json` | 固定纯模型归档下载地址、归档 SHA-256 及每个允许成员的摘要与字节数（当前自 `v0.1.0` 引导） |
+| `training.json` | 从核实后的实际拟合（训练+验证）样本导出的公开汇总统计，绑定分类头 SHA-256 与内置标签顺序（不含测试集） |
 
-发布按内容寻址的 `models-<content-digest>` Release 后，会使用该权重和当前 main 的应用启动部署 CI。人工发布由 `release.published` 触发，CI 发布通过 `tools/publish_models.py --dispatch` 显式发送 `repository_dispatch`。生成的部署包固定该 Release 和模型摘要。模型触发的构建在交付部署文件后结束，避免递归发布模型。已有版本可通过工作流的 `model_tag` 输入重新构建。
+## 模型发布如何触发部署 CI
 
-公开元信息包含身份训练数汇总和来源。训练统计排除测试记录。模型 Release 排除照片、样本级标签、原始特征、评测数据与API密钥。
+- 发布 `models-<内容摘要>` Release 会自动触发对应模型与当前 `main` 应用代码的部署 CI（人工发布走 `release.published`，CI 发布走 `tools/publish_models.py --dispatch`）。
+- 模型触发的运行仅交付三类部署包与对应镜像标签，不会递归发布新模型；已有版本可通过工作流 `model_tag` 参数重跑。
+- **严格排除**：训练照片、样本级标签、原始特征、评测数据、部署代码与 API 密钥绝不发布到模型 Release。
 
-下载和更新流程见 [CI/CD 文档](../docs/CI_CD.zh-CN.md)，完整发布规则见[项目约定](../AGENTS.md)。
+详见 [CI/CD 指南](../docs/CI_CD.zh-CN.md) 与 [项目发布约定](../AGENTS.md)。

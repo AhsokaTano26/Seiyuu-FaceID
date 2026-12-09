@@ -2,13 +2,13 @@
   "matplotlib": "3.10.9",
   "numpy": "2.5.4",
   "font_family_order": [
-    "Times New Roman",
-    "SimSun"
+    "Comic Sans MS",
+    "Resource Han Rounded CN"
   ],
   "cjk_fallback": false,
   "latin_fallback": false,
   "aggregate_data_sha256": "f8cbb8c183191372dd3f294645e8b1c3874b3e2791168eee43fd5cd582882877",
-  "source_sha256": "ee2529694e672ff4891f7341f8e46775c4374d7a027c9b252de5065cab806605",
+  "source_sha256": "965cb972ba27d12a752a32ee9bc75eb0fc8c8163bad9fada288aa1ddde8f3929",
   "figures": [
     {
       "name": "recognition_pipeline",

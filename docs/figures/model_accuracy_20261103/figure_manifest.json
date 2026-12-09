@@ -1,17 +1,17 @@
 {
   "primary_model_tag": "models-5cc19e9d5b1a30aa",
   "data_sha256": "abd99b3b6ae95db06e49ac7886c430903a273793c3bbf60b949595118deb7922",
-  "plot_script_sha256": "38a011564f29ee5080bbb8faa6a021267a651a08ad12e9e469d7afc01ae2f92e",
+  "plot_script_sha256": "3fcc256d2d09940f460f344f3be5872082a8e5de7aa0222b76ac7c984f00555f",
   "matplotlib_version": "3.10.9",
   "numpy_version": "2.5.4",
   "fonts": {
     "latin": {
-      "family": "Times New Roman",
-      "file": "Times New Roman.ttf"
+      "family": "Comic Sans MS",
+      "file": "Comic Sans MS.ttf"
     },
     "chinese": {
-      "family": "SimSun",
-      "file": "simsun.ttc"
+      "family": "Resource Han Rounded CN",
+      "file": "ResourceHanRoundedCN-Regular.ttf"
     }
   },
   "figures": {
@@ -19,15 +19,15 @@
       "outputs": {
         "png": {
           "file": "model_version_metrics.png",
-          "sha256": "3b254d04ad9af90c8e6d8ce1d370822ef3cad4b374f64c937343f00fae4cceaa"
+          "sha256": "d295be47db7e31a9a6c572a082bec21e2cfe6055ea9853d460d30d92928a608b"
         },
         "pdf": {
           "file": "model_version_metrics.pdf",
-          "sha256": "a74ae64bb1590a89fa18116bbc0cc1f6ed430e077fbf1811d076090a79485653"
+          "sha256": "423924f59372154732d5e82f4c17ff50ca7d30d6f166f7ef89000c98e5183894"
         },
         "svg": {
           "file": "model_version_metrics.svg",
-          "sha256": "8b25b7c7ff634bf05db66ff74352e8d52fd83cac36e17eb2398128c3c8c62371"
+          "sha256": "c52bef0ac47fd3ac6b57aa100b13fc0b5432c55a8d31dbe608bf68a62e5438f9"
         }
       },
       "glyph_coverage": "passed"
@@ -36,15 +36,15 @@
       "outputs": {
         "png": {
           "file": "model606_threshold_outcomes.png",
-          "sha256": "52c1397176ce6dea51e326be7c825401a1088e0cbc99cde01d81c3f1487a7aad"
+          "sha256": "7499a0236f6bb9d7993673df914307401425bcd942c208f27c61bfe1ef184c1f"
         },
         "pdf": {
           "file": "model606_threshold_outcomes.pdf",
-          "sha256": "a3496339d469653cc998941c2d32454613b73f8add9b5b29b6e828ed64102f64"
+          "sha256": "8232c78fe57148642a78d703ddea6dbdf631bb812b871cc7d21d33c1665602fb"
         },
         "svg": {
           "file": "model606_threshold_outcomes.svg",
-          "sha256": "29cf3fb0eca86fc4d20d490a51bfbcfaaf6ce203045524f701a918aea9ff969f"
+          "sha256": "9fcdc84749cd43f38cefcd10e3fbabe91500309698e016fefad94962a64202f6"
         }
       },
       "glyph_coverage": "passed"
@@ -53,15 +53,15 @@
       "outputs": {
         "png": {
           "file": "model606_sample_support.png",
-          "sha256": "91a30f092258f068d3e746088ed758225ce730c88b52fe36b3c2183e15fafd02"
+          "sha256": "b03b2938219684434e8b1da76ff28476880c85a800dc3b50ce635c62181f188b"
         },
         "pdf": {
           "file": "model606_sample_support.pdf",
-          "sha256": "3001b0afdd0899073a36ab8004e9e3501513e4e6be3aff1bbc81c47f6715f877"
+          "sha256": "d91b6f3596d4a55edb1504ae02ed15beaaf95741592bb46d953b86c2f3f794ed"
         },
         "svg": {
           "file": "model606_sample_support.svg",
-          "sha256": "af9002a7a2768f107bf2775d6043bf8595298e9fd3b2ab6a72ec0a985c3dd150"
+          "sha256": "bef9bc81d3428128de45da490b8287087d86658a26963b3858eae624f1f676da"
         }
       },
       "glyph_coverage": "passed"

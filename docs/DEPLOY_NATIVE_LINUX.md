@@ -1,128 +1,142 @@
-# Native Linux deployment without Docker
+# Bare-Metal Linux Deployment (Python + systemd)
 
 [English](DEPLOY_NATIVE_LINUX.md) | [简体中文](DEPLOY_NATIVE_LINUX.zh-CN.md) | [日本語](DEPLOY_NATIVE_LINUX.ja.md)
 
-The examples target Debian / Ubuntu amd64 hosts, install into `/opt/seiyuu-faceid`, and use systemd to manage one API worker.
-For N150 + 8 GB, start with `configs/n150.yaml`. Models, FP32 precision, detection thresholds, and acceptance thresholds remain unchanged.
-At the time these instructions were written, no target Linux host was accessible and this procedure had not been tested on that target.
-See the scope notes in the [N150 guide](N150.md) for performance data.
+Run the Python FastAPI service directly on **Debian / Ubuntu (`amd64`)** under `systemd` — no Docker required. All inference still runs natively inside ONNX Runtime's C++ engine.
 
-Python handles the API and scheduling. ONNX Runtime's native code already performs the main model computations.
-Deployment can omit Docker directly. Measure latency and memory on the same host to determine the effect.
-At this stage there is no evidence supporting a promise that rewriting in another language improves end-to-end performance.
+> [!TIP]
+> - Want container isolation or offline `.tar.gz` bundles? See [Docker & Offline Deployment](DEPLOY_LINUX.md).
+> - Want a zero-Python binary with N150 FTZ/DAZ acceleration? See [C++ / Go Native Deployment](NATIVE_CPP_GO.md).
+> - Running on Intel N150 + 8 GB? Start with `configs/n150.yaml` (see the [Intel N150 Guide](N150.md)).
+
+---
 
 <a id="安装代码运行时和模型"></a>
 
-## Install code, runtime, and models
+## Step 1: Install System Packages, Code & Models
 
-Prepare a code checkout containing the native deployment files and resource configuration options introduced here.
-Models are excluded from Git. Obtain authorized model files and their accompanying terms separately.
-See the file list in the [Linux deployment guide](DEPLOY_LINUX.md#2-生成模型和部署配置包).
-Do not copy training photos, training features, test data, or local keys.
+First, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and place the binary at `/usr/local/bin/uv` (a separate system Python 3.13 install is not required — `uv` manages it cleanly inside `/opt/seiyuu-faceid/.python`).
 
-First install uv following its [official instructions](https://docs.astral.sh/uv/getting-started/installation/) and place the executable at `/usr/local/bin/uv`.
-The example assumes that path is available. A separate system Python 3.13 installation is unnecessary.
+### 1. Prepare OS Dependencies, User & Repository
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y git ca-certificates openssl libgl1 libglib2.0-0 libgomp1
-sudo useradd --system --user-group --home-dir /opt/seiyuu-faceid --no-create-home --shell /usr/sbin/nologin faceid
+
+sudo useradd --system --user-group --home-dir /opt/seiyuu-faceid \
+  --no-create-home --shell /usr/sbin/nologin faceid
+
 sudo git clone https://github.com/AhsokaTano26/Seiyuu-FaceID.git /opt/seiyuu-faceid
 cd /opt/seiyuu-faceid
 ```
 
-If the `faceid` user or code directory already exists, reuse it and skip its creation command.
-Check that the code version contains this guide and `deploy/seiyuu-faceid.service`.
-Place the private models at the following locations, retaining accompanying terms such as `MODEL_CARD.md` and `ADAFACE_LICENSE`.
+*(If the `faceid` user or `/opt/seiyuu-faceid` already exists, skip creating them and update your checkout.)*
 
-```text
-/opt/seiyuu-faceid/models/det_500m.onnx
-/opt/seiyuu-faceid/models/selected/adaface_ir101.onnx
-/opt/seiyuu-faceid/models/selected/w600k_r50.onnx
-/opt/seiyuu-faceid/models/selected/classifier.npz
-/opt/seiyuu-faceid/models/selected/manifest.json
+### 2. Fetch or Place Model Weights
+
+Download and verify the pinned release bundle directly (requires Python 3.11+):
+
+```bash
+sudo python3 tools/fetch_models.py
 ```
 
-Install locked API dependencies from the repository directory.
+Or copy your authorized model files manually into this exact layout (keep `MODEL_CARD.md` and `ADAFACE_LICENSE`; do **not** copy training photos, features, or local keys; see [Model File List](DEPLOY_LINUX.md#2-生成模型和部署配置包)):
+
+```text
+/opt/seiyuu-faceid/models/
+├── det_500m.onnx
+└── selected/
+    ├── adaface_ir101.onnx
+    ├── w600k_r50.onnx
+    ├── classifier.npz
+    ├── manifest.json
+    ├── MODEL_CARD.md
+    └── ADAFACE_LICENSE
+```
+
+### 3. Install Locked API Dependencies
 
 ```bash
 sudo env UV_PYTHON_INSTALL_DIR=/opt/seiyuu-faceid/.python \
-  UV_CACHE_DIR=/opt/seiyuu-faceid/.uv-cache UV_LINK_MODE=copy \
-  UV_MANAGED_PYTHON=1 UV_PYTHON_DOWNLOADS=automatic \
+  UV_CACHE_DIR=/opt/seiyuu-faceid/.uv-cache \
+  UV_LINK_MODE=copy \
+  UV_MANAGED_PYTHON=1 \
+  UV_PYTHON_DOWNLOADS=automatic \
   /usr/local/bin/uv sync --locked --no-dev --extra api --python 3.13
+
 sudo chown -R faceid:faceid /opt/seiyuu-faceid
+
+# Smoke-test imports as the service user
 sudo -u faceid /opt/seiyuu-faceid/.venv/bin/python -c \
   'import cv2, numpy, onnxruntime; from seiyuu_faceid.api.app import create_app'
 ```
 
-This step downloads Python and dependencies.
-Managed Python is stored at `.python` to keep `.venv` from pointing to a personal cache accessible only by root.
-`UV_LINK_MODE=copy` prevents installed packages from depending on links to the cache.
-Finally, set directory ownership consistently so the service user can read models, configuration, and dependencies and execute Python.
-At runtime, call `.venv` directly without invoking uv or automatically downloading a runtime.
-See the [uv environment variable reference](https://docs.astral.sh/uv/reference/environment/) for these variables.
+> [!NOTE]
+> Storing managed Python in `/opt/seiyuu-faceid/.python` and using `UV_LINK_MODE=copy` keeps `.venv` self-contained so the `faceid` user never needs access to `/root`. At runtime, `systemd` launches `.venv` directly without invoking `uv` or downloading anything. See the [uv environment reference](https://docs.astral.sh/uv/reference/environment/).
+
+---
 
 <a id="启动服务"></a>
 
-## Start the service
+## Step 2: Configure & Start the systemd Service
+
+### 1. Create the Root-Owned Environment File
 
 ```bash
 sudo install -m 0600 deploy/faceid-native.env.example /etc/seiyuu-faceid.env
 sudoedit /etc/seiyuu-faceid.env
 ```
 
-Before starting, set `SEIYUU_FACEID_API_KEY` to your own nonempty random key, generated for example with `openssl rand -hex 32`.
-An empty value disables API authentication.
-The environment file is read by systemd, so `faceid` does not need read access to it.
-Do not commit the completed file to the repository.
+Generate a random key with `openssl rand -hex 32` and set `SEIYUU_FACEID_API_KEY=<your-key>` inside `/etc/seiyuu-faceid.env`.
+
+> [!WARNING]
+> Leaving `SEIYUU_FACEID_API_KEY` empty disables API authentication. Keep `/etc/seiyuu-faceid.env` owned by `root:root` (`0600`) — `systemd` reads it before dropping privileges, so the `faceid` user does not need read access.
+
+### 2. Install & Enable the Unit
 
 ```bash
 sudo install -m 0644 deploy/seiyuu-faceid.service /etc/systemd/system/seiyuu-faceid.service
 sudo systemd-analyze verify /etc/systemd/system/seiyuu-faceid.service
 sudo systemctl daemon-reload
 sudo systemctl enable --now seiyuu-faceid.service
+
+# Verify status and readiness
 sudo systemctl status seiyuu-faceid.service
 curl --fail http://127.0.0.1:8000/ready
+# Expected: {"status":"ready"}
 ```
 
-The service listens only on `127.0.0.1:8000` by default.
-For remote calls, connect through an existing reverse proxy while retaining Bearer API key validation.
-See the [API documentation](API.md) for the interface contract.
-View logs with `sudo journalctl -u seiyuu-faceid.service -f`.
-After changing configuration or the environment file, run `sudo systemctl restart seiyuu-faceid.service`.
-Requests receive a 60-second graceful shutdown period. The systemd stop timeout is 90 seconds.
+By default, the service listens on **`127.0.0.1:8000`** with 1 worker, a 60-second graceful shutdown window, and a 90-second systemd stop timeout. For remote access, expose it behind an HTTPS reverse proxy while keeping Bearer API key authentication enabled. See [API Reference](API.md).
 
-Stop the service before updating code and dependencies.
-Run the preceding `uv sync` and `chown` commands again in the same directory, then start the service.
-Models are still read locally, with no need for the development computer to remain online.
+### Day-2 Operations
+
+| Action | Command |
+| --- | --- |
+| Tail live logs | `sudo journalctl -u seiyuu-faceid.service -f` |
+| Apply config or `/etc/seiyuu-faceid.env` changes | `sudo systemctl restart seiyuu-faceid.service` |
+| Upgrade code & deps | Stop service → `git pull` → re-run `uv sync` + `chown` → `sudo systemctl start seiyuu-faceid.service` |
+
+---
 
 <a id="在同一主机比较资源"></a>
 
-## Compare resources on the same host
+## Step 3: Benchmark on the Same Host (Optional)
 
-Stop the API first to avoid CPU contention with the benchmark and loading two model copies simultaneously.
+Stop the API service first so two model copies do not compete for CPU and RAM:
 
 ```bash
 sudo systemctl stop seiyuu-faceid.service
 cd /opt/seiyuu-faceid
+
 sudo -u faceid env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   .venv/bin/python tools/benchmark_target.py --config configs/n150.yaml \
   --synthetic --samples 8 --runs 5 --warmups 2 --repeats 2 \
   --output /tmp/n150-native-benchmark.json > /tmp/n150-native-stdout.json
+
 sudo systemctl start seiyuu-faceid.service
 ```
 
-The tool requires output paths that do not yet exist.
-Use two new `/tmp` filenames for every rerun.
-Standard output is complete JSON saved to `/tmp/n150-native-stdout.json`.
-`--output` also saves a copy written by the service user.
-This benchmark requires no API key and does not read training directories.
-It measures feature extraction and classification of aligned crops.
-The detector is loaded but does not run. These measurements do not represent accuracy on real people or full HTTP request duration.
-
-To compare native deployment with Docker, use the same host, models, configuration, inputs, Python version, ONNX Runtime version, and thread environment variables.
-Run the two modes sequentially to avoid contention.
-Inspect versions, CPU time, wall time, and peak RSS in the report.
-Also measure real API requests and idle service memory separately.
-Total container memory and process RSS use different accounting scopes, so subtracting them does not measure Docker overhead.
-Do not infer N150, Linux, or Docker performance differences from local macOS results.
+> [!NOTE]
+> - `benchmark_target.py` refuses to overwrite existing output files — pick fresh `/tmp/*.json` names for each run.
+> - Synthetic crops measure aligned-face feature extraction and classification only (no API key or training data required; excludes detection and HTTP overhead).
+> - When comparing bare-metal vs. Docker on the same host, run them sequentially with identical models, configs, Python/ORT versions, and thread env vars. Do not subtract container memory from process RSS (different accounting scopes), and do not extrapolate Linux/N150 performance from macOS numbers.

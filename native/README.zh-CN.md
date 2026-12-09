@@ -1,13 +1,24 @@
-# C++ 推理 + Go HTTP
+# 原生 C++17 + Go 运行时
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-这是现有 FP32 模型的实验性替代运行时。Go 通过 cgo 在同一进程内调用 C++ 库。模型推理、检测、对齐和分类由 C++ 执行，HTTP、上传校验和鉴权由 Go 执行。Python 只用于模型准备和对照，服务运行时不需要 Python。
+面向现有 FP32 ONNX 模型的免 Python 生产运行时。单个 Go 进程通过 `cgo` 在进程内直接调用 C++17 推理核心：
 
-参见[构建、验证和部署说明](../docs/NATIVE_CPP_GO.zh-CN.md)。完整识别流程、训练及运行时设计理由见[技术架构指南](../docs/TECHNICAL_ARCHITECTURE.zh-CN.md)。现有 Python 运行时仍为参考实现。
+- **C++17（`native/src/`）**：图像解码、SCRFD 检测、五点对齐、AdaFace IR101 + R50 双骨干并行推理与分类。
+- **Go（`native/go/`）**：HTTP 服务、Bearer 鉴权、上传校验、请求排队与 `faceid-bench` 测速工具。
+- **Python**：仅在离线导出 `native-model.json` 与一致性校验时使用，服务运行时零 Python 依赖。
 
-Intel N150 目标机已通过 Linux 构建与启动检查、1,051 张历史留出裁剪和 12 张原图的一致性检查，以及完整三组 HTTP 基线。同配置下原生基线未显示可靠提速，峰值 RSS 更高。省 CPU 配置相对旧线程 Python 组的平均 HTTP 延迟增加约 37.9%。范围、结果和后续独立实验见 [N150 报告](../docs/N150_BENCHMARK.zh-CN.md)。经验证的 FTZ/DAZ 版本已在 2026-10-28 替换 N150 API 服务，长期运行和压力验收尚未完成。
+## 快速导航
 
-后续独立 FTZ/DAZ 候选通过全量回归及三个新进程的 HTTP 测量，各进程平均请求耗时的中位数为 680.785 ms，历史留出 Top-1 仍为 98.48%。这是后续阶段实验，并未做同期交替 A/B。实现现已包含在本源码树。导出时加 `--flush-denormals`，可在受支持的 Linux x86_64 上开启。默认仍关闭以保持兼容，Mac ARM 会拒绝开启。实现、内存取舍和验证边界见 [FTZ 实验](../docs/N150_BENCHMARK.zh-CN.md)。
+- **编译、导出与部署**：[C++ / Go 原生部署指南](../docs/NATIVE_CPP_GO.zh-CN.md)
+- **Linux systemd 上线与回滚**：[systemd 部署章节](../docs/NATIVE_CPP_GO.zh-CN.md#linux-systemd) · [`deploy/seiyuu-faceid.service`](deploy/seiyuu-faceid.service)
+- **内部设计**：[原生运行时设计文档](DESIGN.zh-CN.md) · [技术架构文档](../docs/TECHNICAL_ARCHITECTURE.zh-CN.md)
+- **实测数据**：[Intel N150 硬件报告](../docs/N150_BENCHMARK.zh-CN.md)
 
-[systemd 模板](deploy/seiyuu-faceid.service) 运行单个原生进程，[部署指南](../docs/NATIVE_CPP_GO.zh-CN.md#linux-systemd) 说明布局、凭据、启动和回退。服务提供 API 端点，不包含 Python 的 Swagger 或上传 UI 路由。
+## 当前状态与实测摘要
+
+| 阶段 | 结论摘要 |
+| --- | --- |
+| **标准 FP32 基线（N150）** | 已通过 Linux 编译、启动、1,051 裁剪图与 12 张原图一致性验证及三组 HTTP 基线。同配置下未观察到可靠提速且峰值 RSS 更高。 |
+| **FTZ/DAZ 快速路径（N150）** | 已合入 `native/`，导出时传入 `--flush-denormals` 开启（仅支持 Linux x86_64，默认关闭，macOS ARM 显式拒绝）。实测中位平均耗时 **约 680.8 ms/请求**，历史留出集 Top-1 保持 **98.48%**。已于 2026-10-28 接管 N150 服务，长时与压力验收待完成。 |
+| **接口范围** | 提供 `/health`、`/ready`、`/v1/model`、`/api/v1/detect`、`/v1/detect`、`/v1/recognize`、`/v1/recognize/batch`；**不含** `/docs`、`/redoc` 与上传首页。 |

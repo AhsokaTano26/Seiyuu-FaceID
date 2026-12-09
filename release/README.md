@@ -1,13 +1,18 @@
-# Model release inputs
+# Model Release Inputs
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-`model-source.json` pins a downloadable model-only archive, its SHA-256, and the digest and size of each allowed member. `training.json` is a public aggregate exported after verifying the frozen training/validation rows actually used to fit that head. It is bound to the classifier SHA-256 and built-in label order.
+This directory holds the public, content-addressed metadata that drives CI model verification and GitHub Release publication:
 
-CI generates model-only Releases from these inputs. Application deployment archives go to Actions Artifacts and container images to Docker Hub. The source currently pins the historical v0.1.0 model archive, and both archive and member digests have been verified.
+| File | Purpose |
+| --- | --- |
+| `model-source.json` | Pins the downloadable model-only archive URL, archive SHA-256, and every allowed member's digest and byte size (currently bootstrapped from `v0.1.0`) |
+| `training.json` | Public aggregate identity counts exported from the verified train+val fitting rows (bound to the classifier SHA-256 and built-in label order; excludes test rows) |
 
-Publishing a content-addressed `models-<content-digest>` Release triggers deployment CI for those weights and the current main application. Human publication uses `release.published`; CI publication explicitly sends `repository_dispatch` with `tools/publish_models.py --dispatch`. Each resulting deployment bundle pins that Release and its model digest. Model-triggered builds finish after deployment delivery, preventing recursive model publication. Existing versions can be built again through the workflow's `model_tag` input.
+## How Model Releases Trigger Deployment CI
 
-The public metadata contains aggregate identity counts and provenance. Test rows are excluded from training counts. Photos, sample-level labels, raw features, evaluation data and API keys are excluded from model Releases.
+- Publishing a `models-<content-digest>` Release triggers deployment CI for those weights paired with `main` (human publish → `release.published`; CI publish → `tools/publish_models.py --dispatch`).
+- Model-triggered runs stop after delivering deployment bundles (preventing recursive model publication). Re-run for any existing tag via `workflow_dispatch` (`model_tag`).
+- **Strict exclusions**: Photos, sample-level labels, raw features, evaluation data, deployment code, and API keys are never published to GitHub Releases.
 
-See the [CI/CD guide](../docs/CI_CD.md) for downloads and updates, and [project conventions](../AGENTS.md) for the complete Release rules.
+See [CI/CD Guide](../docs/CI_CD.md) and [Release Conventions](../AGENTS.md).

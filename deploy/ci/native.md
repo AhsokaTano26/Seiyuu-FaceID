@@ -1,43 +1,35 @@
-# C++ inference + Go HTTP deployment bundle for Linux amd64
+# Native C++ / Go Deployment Bundle for Linux amd64 (CI Artifact)
 
 [English](native.md) | [简体中文](native.zh-CN.md) | [日本語](native.ja.md)
 
-This bundle contains a Linux x86_64 runtime, shared libraries, licenses, and JSON exports of the original model parameters.
-The target host requires no compilation and no resident Python or Docker.
-The build baseline is Ubuntu 22.04 with glibc 2.35+.
-The target system also needs standard runtime libraries including libstdc++, libgcc, libm, and libpthread.
-Verify actual compatibility with dynamic linking checks on the target host.
-Do not use this binary on another architecture.
+Pre-built **Linux `x86_64`** runtime (`bin/faceid-server` + `lib/` shared libraries + licenses + exported model JSON). **Zero compilation, zero Docker, and zero resident Python** on the target host.
 
-ONNX weights are downloaded from the fixed source in release/model-source.json and are not duplicated in every application bundle.
-The initial downloader requires Python 3.11+.
-You can also run it elsewhere and copy models/. Python is only needed for this preparation step.
+**Compatibility**: Built on Ubuntu 22.04 (`glibc 2.35+`); requires standard `libstdc++`, `libgcc`, `libm`, and `libpthread`. Do not use on other architectures. Python 3.11+ is only needed once if you run `fetch_models.py` on this machine (or copy `models/` from another machine).
 
-~~~bash
+## 1. Verify, Fetch Models & Quick Test
+
+```bash
 sha256sum --check SHA256SUMS
 python3 tools/fetch_models.py
-export SEIYUU_FACEID_API_KEY='填写自己的随机密钥'
+export SEIYUU_FACEID_API_KEY='replace-with-your-random-key'
 runtime/bin/faceid-server -model models/selected/native-model.json -addr 127.0.0.1:8000
-~~~
+```
 
-native-model.json enables the FTZ/DAZ fast path validated on N150 by default, retaining FP32 weights, the classification head, and recognition thresholds.
-For compatible floating-point mode, use models/selected/native-compatible.json and retain its corresponding .sha256 file.
-Relative model paths in the JSON are already configured. Preserve the directory layout.
+- **Offline models**: `python3 tools/fetch_models.py --archive /path/to/models.tar.gz`.
+- **FTZ/DAZ vs. Compatible mode**: `native-model.json` enables the N150-validated FTZ/DAZ fast path by default (retaining FP32 weights and thresholds). For standard floating-point mode, pass `-model models/selected/native-compatible.json` (keep its `.sha256` sidecar). Preserve relative directory layout.
 
-For systemd, place the extracted contents in `/opt/seiyuu-faceid/releases/<version>`, substituting the version number, and point /opt/seiyuu-faceid/current to it.
-Create /etc/seiyuu-faceid/api.env owned by root:root with mode 0600, write `SEIYUU_FACEID_API_KEY=<your-key>` with your own key, then run the following commands.
+## 2. Production systemd Setup
 
-~~~bash
+1. Extract this bundle into `/opt/seiyuu-faceid/releases/<version>` and point `/opt/seiyuu-faceid/current` to it.
+2. Create `/etc/seiyuu-faceid/api.env` (`root:root`, mode `0600`) with `SEIYUU_FACEID_API_KEY=<your-key>`.
+3. Ensure port `8000` is free (the template listens on `0.0.0.0:8000`), then enable the service:
+
+```bash
 sudo install -m 0644 deploy/seiyuu-faceid.service /etc/systemd/system/
 sudo systemd-analyze verify /etc/systemd/system/seiyuu-faceid.service
 sudo systemctl daemon-reload
 sudo systemctl enable --now seiyuu-faceid.service
 curl --fail http://127.0.0.1:8000/ready
-~~~
+```
 
-The template listens on 0.0.0.0:8000. Avoid port conflicts with old containers or other services before starting.
-The service provides an API without an upload homepage or /docs.
-See [API documentation](../../docs/API.md) for interface fields.
-
-For offline model retrieval, run `python3 tools/fetch_models.py --archive /path/to/models.tar.gz` with the archive path substituted.
-Once models, runtime, and metadata are prepared, operation does not depend on the development computer or external inference services.
+This runtime serves the HTTP API only (no upload home page or `/docs`). See [API Documentation](../../docs/API.md) for all endpoints and fields.

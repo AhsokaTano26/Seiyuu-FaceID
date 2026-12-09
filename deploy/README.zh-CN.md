@@ -1,15 +1,20 @@
-# Linux 独立部署包
+# 独立 Linux 部署包操作手册
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-此目录包含已训练模型和配置，服务镜像由 GitHub Actions 发布到
-`tano26/seiyuu-faceid`。运行时在目标服务器本地完成检测、
-对齐与身份识别，不依赖开发电脑、训练图片、Python 安装、PyPI 或外部推理服务。
-目标服务器需预先安装 Docker Engine 和 Docker Compose v2。镜像架构必须与服务器匹配。
+本目录为自包含部署包，内置已校验的模型权重、配置文件与 Docker Compose 编排。启动后，检测、对齐与身份识别**全部在目标机 CPU 本地完成**，不依赖开发机、宿主机 Python、PyPI 或任何外部接口。
 
-## 启动
+**前置要求**：目标服务器已安装 Docker Engine 与 Docker Compose v2，且与镜像 `tano26/seiyuu-faceid` 架构匹配（`linux/amd64` 或 `linux/arm64`）。
 
-在本目录操作。先校验全部文件，再导入镜像 —
+---
+
+<a id="启动"></a>
+
+## 1. 快速启动
+
+以下操作均在本目录中执行。
+
+### 校验文件并配置 `.env`
 
 ```bash
 sha256sum --check SHA256SUMS
@@ -17,72 +22,77 @@ cp .env.example .env
 chmod 600 .env
 ```
 
-用 `openssl rand -hex 32` 生成密钥，将其填写到 `.env` 的
-`SEIYUU_FACEID_API_KEY=` 后。默认监听服务器所有网卡的 8000 端口。可在 `.env`
-修改绑定地址和端口。镜像发布后拉取并启动 —
+运行 `openssl rand -hex 32` 生成随机密钥，填入 `.env` 的 `SEIYUU_FACEID_API_KEY=`。默认监听 `0.0.0.0:8000`，可在 `.env` 中按需修改 `FACEID_BIND_ADDRESS` 与 `FACEID_PORT`。
+
+### 启动服务
+
+**标准方式（从 Docker Hub 拉取镜像）：**
 
 ```bash
 docker compose pull --policy always
 docker compose up -d --wait --wait-timeout 180
 curl --fail http://127.0.0.1:8000/ready
+# 预期输出：{"status":"ready"}
 ```
 
-如果第一次加载模型超过 180 秒，先查看日志，再增加等待时间。
-服务运行时不下载依赖或模型。Compose 默认禁止自动拉取镜像，后续启动和重建
-也不需要连接 Docker Hub。安装或更新时才显式执行上面的拉取命令。
-主机和容器中都需要能读取 `models/` 和 `configs/default.yaml`。
-
-如果打包时额外包含了 `image.tar`，目标服务器也可完全离线启动 — 用
-`docker load --input image.tar` 导入匹配架构的镜像，再运行
-`docker compose up -d --pull never --wait --wait-timeout 180`，无需执行 `docker compose pull`。
-Docker 和 Compose 自身需提前安装。更新镜像时可先备份 `.env` 中的镜像版本，
-再拉取新版本并运行 `docker compose up -d`。
-
-## 远程调用
-
-调用设备设置自己的客户端变量。密钥与服务器 `.env` 中一致 —
+**完全离线方式（若本包内含 `image.tar`）：**
 
 ```bash
-export FACEID_URL='http://服务器IP:8000'
-export FACEID_API_KEY='你填写的密钥'
-curl --fail-with-body "$FACEID_URL/v1/model" \
-  -H "Authorization: Bearer $FACEID_API_KEY"
-curl --fail-with-body "$FACEID_URL/v1/recognize" \
-  -H "Authorization: Bearer $FACEID_API_KEY" \
-  -F 'file=@photo.jpg'
+docker load --input image.tar
+docker compose up -d --pull never --wait --wait-timeout 180
+curl --fail http://127.0.0.1:8000/ready
 ```
 
-允许调用方访问所选端口。公网服务使用 HTTPS 反向代理。完整接口见
-[API.md](../docs/API.zh-CN.md)，在线文档为 `/docs`。首页测试页面默认关闭。
-
-## 运维
-
-```bash
-docker compose ps
-docker compose logs --tail 100 faceid
-docker stats --no-stream
-docker compose down
-```
-
-正常退出后手动启动仍需 `docker compose up -d`。运行中的服务会按
-`unless-stopped` 策略在崩溃或主机重启后恢复。健康检查标记异常，不会单凭
-`unhealthy` 自动重启容器。修改配置后运行 `docker compose restart faceid`。
-修改 `.env` 后运行 `docker compose up -d --force-recreate`。
-
-当前为 CPU 推理、单 worker。普通测试服务器可先按 2 核、4 GiB 内存准备，
-这是容量规划起点，最低内存、延迟和吞吐需要在目标服务器实测。模型权重约
-417 MiB，不等于实际运行内存。多人脸图片会增加计算时间。
-现有权重支持 50 个已训练身份，迁移无需重新训练。
-
-N150 + 8 GB 的 Linux 主机可使用包内的省 CPU 配置（需包含对应代码的新镜像） —
+**Intel N150 + 8 GB 省 CPU 预设（可选）：**
 
 ```bash
 docker compose -f compose.yaml -f compose.n150.yaml up -d --wait --wait-timeout 180
 ```
 
-该配置保留原 FP32 模型、并行双骨干，每骨干一个线程并关闭线程自旋。
-实际延迟、CPU 与内存需要在目标机实测，操作方法见 [N150 指南](../docs/N150.zh-CN.md)。
+> [!NOTE]
+> - `compose.yaml` 默认关闭自动拉取（`pull_policy: never`），后续重启和重建均无需联网；仅首次安装或升级时运行 `docker compose pull --policy always`。
+> - 宿主机与容器均需对 `models/` 和 `configs/default.yaml` 拥有读权限。
+> - 若首次加载模型超过 180 秒，请先检查 `docker compose logs faceid` 再调大超时时间。
 
-配置和模型位于此目录下，备份整个目录即可迁移。部署包含本地模型，请按自己的
-访问范围保存。模型来源与使用范围见 `models/selected/MODEL_CARD.md` 和
-`manifest.json`。
+---
+
+<a id="远程调用"></a>
+
+## 2. 远程调用验证
+
+在调用端使用与服务端 `.env` 一致的密钥：
+
+```bash
+export FACEID_URL='http://<服务器IP>:8000'
+export FACEID_API_KEY='<你填写的密钥>'
+
+curl --fail-with-body "$FACEID_URL/v1/model" \
+  -H "Authorization: Bearer $FACEID_API_KEY"
+
+curl --fail-with-body "$FACEID_URL/v1/recognize" \
+  -H "Authorization: Bearer $FACEID_API_KEY" \
+  -F 'file=@photo.jpg'
+```
+
+请放行对应端口，公网暴露请使用 **HTTPS 反向代理**。完整接口见 [API.zh-CN.md](../docs/API.zh-CN.md)，在线文档位于 `/docs`，上传测试首页默认关闭。
+
+---
+
+<a id="运维"></a>
+
+## 3. 日常运维与迁移
+
+| 操作 | 命令 |
+| --- | --- |
+| 查看状态 | `docker compose ps` |
+| 查看日志 | `docker compose logs --tail 100 faceid` |
+| 查看 CPU / 内存 | `docker stats --no-stream` |
+| 修改配置 / 替换模型后生效 | `docker compose restart faceid` |
+| 修改 `.env` 后生效 | `docker compose up -d --force-recreate` |
+| 升级镜像 | 先备份 `.env` 中的镜像版本 → `docker compose pull --policy always && docker compose up -d` |
+| 停止服务 | `docker compose down` |
+
+- **容量参考**：纯 CPU 推理、单 Worker，建议从 2 核 4 GiB 起步并在目标机实测（权重磁盘约 417 MiB，运行时内存更高；多人脸图片耗时增加）。
+- **Intel N150 预设**：保留 FP32 模型与双骨干并行，每骨干 1 线程并关闭自旋，详见 [N150 指南](../docs/N150.zh-CN.md)。
+- **故障恢复**：`unless-stopped` 策略可在崩溃或重启后自动拉起（仅 `unhealthy` 不会触发重启）。
+- **备份与条款**：直接备份整个目录即可迁移；请在授权范围内妥善保管本地模型，来源与条款见 `models/selected/MODEL_CARD.md` 与 `manifest.json`。

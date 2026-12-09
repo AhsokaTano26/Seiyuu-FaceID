@@ -1,18 +1,58 @@
-# Model bundles
+# Model Bundles & Licenses
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-The default paths use the following bundle layout.
+Model weights (~416 MiB) are excluded from Git and distributed separately via [GitHub Releases](https://github.com/AhsokaTano26/Seiyuu-FaceID/releases). PyTorch and scikit-learn are **not** required at runtime.
 
-- `det_500m.onnx` is the SCRFD detector from [InsightFace buffalo_sc v0.7](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_sc.zip).
-- `selected/adaface_ir101.onnx` is the frozen AdaFace IR101/WebFace12M backbone, converted from the [official checkpoint](https://drive.google.com/file/d/1dswnavflETcnAuplZj1IOKKP0eM8ITgT/view) and [architecture](https://github.com/mk-minchul/AdaFace). It takes BGR NCHW 112×112 input normalized as `(pixel/255 - 0.5)/0.5` and returns a 512-D unit embedding.
-- `selected/w600k_r50.onnx` is the frozen R50 from [InsightFace buffalo_m v0.7](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_m.zip). It takes RGB NCHW 112×112 input normalized as `pixel/127.5 - 1`. Normalize its 512-D output.
-- `selected/classifier.npz` contains locally fitted scaler, logistic regression coefficients and ordered identity labels. Concatenate AdaFace then R50 embeddings and divide by √2. Runtime reproduces sklearn's float32 scaling and stable multinomial softmax.
-- `selected/manifest.json` records source URLs and SHA-256 checksums, verified during model loading.
-- `selected/evaluation.json`, `holdout_scores.npz` and `runtime_verification.json` hold evaluation evidence for the selected model.
+## Quick Download
 
-The bundle is approximately 416 MiB. Weights are excluded from Git and distributed separately. Preserve all bundle files when moving the installation. PyTorch and sklearn are not runtime dependencies.
+```bash
+# Download and SHA-256-verify the pinned bundle (requires Python 3.11+)
+python3 tools/fetch_models.py
 
-AdaFace's upstream MIT notice is retained as `selected/ADAFACE_LICENSE`. InsightFace code is MIT-licensed. Its published pretrained weights are restricted to non-commercial research under the upstream model policy. The project's own MIT license does not change upstream weight terms.
+# Or extract and verify a previously downloaded archive offline
+python3 tools/fetch_models.py --archive /path/to/models.tar.gz
+```
 
-The default local bundle and the source pinned in `release/model-source.json` contain 50 identities. The separately published `models-5cc19e9d5b1a30aa` contains 606 identities. Check the classifier SHA-256 and manifest when choosing a version. See the [606-identity report](../docs/MODEL_ACCURACY_20261103.md).
+## Expected Directory Layout
+
+```text
+models/
+├── det_500m.onnx                    # SCRFD face detector (InsightFace buffalo_sc v0.7)
+└── selected/
+    ├── adaface_ir101.onnx           # Frozen AdaFace IR101 / WebFace12M backbone
+    ├── w600k_r50.onnx               # Frozen R50 backbone (InsightFace buffalo_m v0.7)
+    ├── classifier.npz               # StandardScaler + Logistic Regression weights & labels
+    ├── manifest.json                # Source URLs & SHA-256 checksums (verified on startup)
+    ├── MODEL_CARD.md                # Model scope and provenance
+    ├── ADAFACE_LICENSE              # Upstream AdaFace MIT license notice
+    ├── evaluation.json              # Optional: holdout evaluation evidence
+    ├── holdout_scores.npz           # Optional: holdout score archive
+    └── runtime_verification.json    # Optional: ONNX re-extraction parity evidence
+```
+
+Preserve all files in `models/selected/` when copying or migrating an installation.
+
+## Model Components & Preprocessing
+
+| File | Source | Input Spec | Output & Postprocessing |
+| --- | --- | --- | --- |
+| `det_500m.onnx` | [InsightFace buffalo_sc v0.7](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_sc.zip) | Resized up to `640×640` | Bounding boxes, detector scores, 5 facial landmarks |
+| `selected/adaface_ir101.onnx` | [AdaFace official checkpoint](https://drive.google.com/file/d/1dswnavflETcnAuplZj1IOKKP0eM8ITgT/view) / [repo](https://github.com/mk-minchul/AdaFace) | BGR NCHW `112×112`, `(pixel/255 - 0.5) / 0.5` | 512-D unit embedding |
+| `selected/w600k_r50.onnx` | [InsightFace buffalo_m v0.7](https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_m.zip) | RGB NCHW `112×112`, `pixel/127.5 - 1` | 512-D embedding (L2-normalized at runtime) |
+| `selected/classifier.npz` | Locally fitted | `[AdaFace, R50] / √2` (1024-D) | Float32 standardization + stable multinomial softmax over built-in identities |
+
+## Available Model Versions
+
+| Version | Identities | Notes |
+| --- | ---: | --- |
+| Default local bundle & `release/model-source.json` | 50 | Pinned by CI and `tools/fetch_models.py` |
+| Published `models-5cc19e9d5b1a30aa` | 606 | Separate dataset and release; see [606-identity report](../docs/MODEL_ACCURACY_20261103.md) |
+
+Always verify the classifier SHA-256 and `manifest.json` when selecting or upgrading a bundle.
+
+## Upstream License Terms
+
+- **Project Code**: MIT License ([LICENSE](../LICENSE)).
+- **AdaFace (`adaface_ir101.onnx`)**: Upstream MIT notice retained in `selected/ADAFACE_LICENSE`.
+- **InsightFace (`det_500m.onnx`, `w600k_r50.onnx`)**: Code is MIT-licensed, but published pretrained weights are restricted to **non-commercial research** under upstream InsightFace terms. This repository's MIT license does not override upstream weight restrictions.

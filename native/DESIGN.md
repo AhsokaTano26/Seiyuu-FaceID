@@ -1,65 +1,27 @@
-# C++ core + Go HTTP experiment
+# Native Runtime Architecture Design (C++17 + Go)
 
 [English](DESIGN.md) | [简体中文](DESIGN.zh-CN.md) | [日本語](DESIGN.ja.md)
 
-User-authorized prototype for Intel N150 / 8 GB Linux. Preserve Python as the
-reference. At runtime, one Go process calls a C++ shared library via cgo without
-Python. Three persistent ONNX Runtime CPU sessions and one model instance serve
-serialized requests while the two recognition backbones run concurrently. No
-push or Release publication. The FTZ/DAZ implementation passed target-machine
-parity and performance checks and was selected for the N150 service on 2026-10-28.
+Design specification for the single-process native runtime targeting **Intel N150 / 8 GB Linux** (with Python retained as the reference implementation). One Go HTTP process calls a C++17 shared library in-process via `cgo` — hosting 3 persistent ONNX Runtime CPU sessions (SCRFD, AdaFace IR101, R50) with serialized HTTP inference and parallel dual-backbone execution. The FTZ/DAZ build passed target-machine parity and performance checks and entered production on N150 on 2026-10-28.
 
-## Interfaces
+## 1. Interface & Export Schema (`native-model.json`, v1)
 
-`include/faceid.h` is the C ownership and error boundary. Go validates model
-checksums before creating the engine. C++ validates dimensions, finite parameters
-and configuration and performs all computer vision, inference and scoring.
+- **C ABI (`include/faceid.h`)**: Owns memory lifecycle and error conversion (`faceid_create`, `faceid_destroy`, `faceid_process_encoded`, `faceid_process_bgr`, `faceid_model`, `faceid_free`). Go validates all SHA-256 digests before creating the engine; C++ validates dimensions, finite parameters, and performs all CV/inference/scoring.
+- **Offline export (`tools/export_native_model.py`)**: Converts `classifier.npz` losslessly into `models/selected/native-model.json` without modifying ONNX weights:
+  - `model_id`, `source_assets`, `detector_sha256`, relative `models` paths (`detector`, `adaface`, `r50`), ordered `class_names`.
+  - `head`: float64 `mean`/`scale`, float32 `coefficients`/`intercept`.
+  - `runtime`: `intra_op_threads`, `detector_intra_op_threads`, `inter_op_threads`, `parallel_backbones`, `allow_spinning`, `enable_cpu_mem_arena`, optional strict-bool `flush_denormals` (default `false`; Linux `x86_64` only, RAII MXCSR save/restore + ORT worker pool config).
+  - `detector`, `quality`, `recognition` sections matching YAML defaults.
+- **Identifiers**: `model_id` matches Python; Go sets HTTP `recognition_id` to `SHA256("native-v1\n" + raw_json_bytes)` so any config or detector change alters it.
 
-`tools/export_native_model.py` converts existing NPZ parameters into
-`models/selected/native-model.json`. Python is needed only for this preparation
-step. ONNX and classifier source files are unchanged. JSON schema version is 1.
+## 2. HTTP Scope & Validation Requirements
 
-- `model_id` is the SHA256 of Python's sorted assets JSON, unchanged from Python.
-- `source_assets` is the original manifest mapping filenames to SHA256.
-  `detector_sha256` is the detector SHA256.
-- `models` contains `detector`, `adaface`, and `r50` paths relative to this JSON file.
-- `class_names` is an ordered string array.
-- `head` contains float64 `mean` / `scale` and float32 `coefficients` (rows) / `intercept`.
-- `runtime` contains `intra_op_threads`, `detector_intra_op_threads`, `inter_op_threads`,
-  `parallel_backbones`, `allow_spinning`, `enable_cpu_mem_arena`, and optional
-  `flush_denormals` (strict bool, absent means false). The latter enables FTZ/DAZ
-  only on supported Linux x86_64, with complete caller MXCSR restoration around
-  session creation and each inference call. It also configures ORT worker pools.
-- `detector` contains `input_size` [width,height], `max_long_edge`, `score_threshold`,
-  and `nms_threshold`.
-- `quality` contains `min_face_size` and `min_sharpness`.
-- `recognition` contains `top_k` and `probability_threshold`.
+- **Routes**: `/health`, `/ready`, `/v1/model`, `/api/v1/detect`, `/v1/detect`, `/v1/recognize`, `/v1/recognize/batch` (no UI or Swagger).
+- **Limits**: Multipart static JPEG/PNG/WebP (EXIF-applied, animation/APNG rejected), `10 MiB`/file, `81 MiB`/request, `20M` pixels/image, `8` images/batch, `8` in-flight slots, `1` concurrent native inference, queue cancellation, graceful shutdown.
+- **Validation**: Verify corrupted assets, malformed uploads, auth, concurrency, shutdown ownership, 1,051-crop + original-image parity, and separate-process benchmarks on target hardware.
 
-`faceid_model` returns `model_id`, a provisional `recognition_id` marker
-(`native-v1:` + model ID), `class_count`, `class_names`, and `defaults`.
-Go replaces `recognition_id` with SHA256 of `native-v1\n` + the raw model JSON
-bytes, covering the full configuration and detector checksum, and adds upload
-limits/formats. JSON whitespace changes also change the HTTP recognition ID.
+## 3. Module Split
 
-## Scope and validation
-
-Go implements health/readiness, authenticated model info, detect, recognize and
-batch recognition. Multipart JPEG/PNG/WebP, 10 MiB/file, 81 MiB/request,
-20 million pixels/image, 8 images/batch. Parameter validation, cancellation while
-waiting, one inference at a time, and graceful shutdown. UI/OpenAPI are outside
-this initial prototype. Preserve EXIF orientation and reject animation.
-
-Check model corruption, malformed uploads, authentication, concurrent requests,
-and shutdown ownership. Compare all 1,051 historical held-out crops' embeddings,
-probabilities, top-1/top-5 and 0.95 decisions. Also compare detection, alignment
-and image decode on original photos. Do not treat unchanged weights as proof of
-unchanged results. Benchmark Python and native in separate processes with fixed
-inputs, warmups, thread settings and repeated runs. Local ARM timing does not
-predict N150 timing. Keep private fixtures/results in ignored data directories.
-
-## Work split
-
-1. Core covers the C++ pipeline and C ABI, CMake library, and small numerical/error tests.
-2. HTTP covers the Go net/http service, cgo adapter, and API behavior tests.
-3. Integration covers reproducible dependencies/build, the model exporter, Python/native
-   parity and performance measurements, and Linux deployment instructions.
+1. **Core (`native/src/`, `native/include/`)**: C++ pipeline, C ABI, CMake library, unit & guard CTest suites.
+2. **HTTP (`native/go/`)**: Go `net/http` server, `cgo` adapter, API behavior tests, `faceid-bench`.
+3. **Integration (`native/build.sh`, `tools/`)**: Pinned SDK builds, model exporter, Python/native parity, and Linux systemd deployment.

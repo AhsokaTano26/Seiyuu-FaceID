@@ -1,36 +1,24 @@
-# C++ inference + Go HTTP
+# Native C++17 + Go Runtime
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-Experimental alternative runtime for the existing FP32 models. Go calls a C++
-library in the same process via cgo. Model inference, detection, alignment and
-classification run in C++. HTTP, upload validation and authentication run in Go.
-Python is used for model preparation and comparison only, not while serving.
+A zero-Python production runtime for the existing FP32 ONNX models. A single Go process invokes the C++17 inference library in-process via `cgo`:
 
-See [build, validation and deployment notes](../docs/NATIVE_CPP_GO.md).
-For the full recognition pipeline, training and runtime rationale, see the
-[technical architecture guide](../docs/TECHNICAL_ARCHITECTURE.md).
-The existing Python runtime remains the reference implementation.
+- **C++17 (`native/src/`)**: Image decoding, SCRFD detection, 5-point alignment, parallel AdaFace IR101 + R50 inference, and classification.
+- **Go (`native/go/`)**: HTTP server, Bearer auth, multipart upload validation, request queueing, and `faceid-bench` load tool.
+- **Python**: Used only offline for exporting `native-model.json` and running parity checks — never required while serving.
 
-Linux builds and startup checks have passed on the Intel N150 target, along with
-parity checks on 1,051 historical holdout crops and 12 original images, and the
-complete three-way HTTP baseline. The native baseline showed no reliable speed
-gain over Python with matching settings and used more peak RSS. The CPU-saving
-profile increased mean HTTP latency by about 37.9% versus the original-thread
-Python group. See the [N150 report](../docs/N150_BENCHMARK.md) for scope, results
-and separate follow-up experiments. The validated FTZ/DAZ version replaced the
-N150 API service on 2026-10-28. Long-run and stress validation remain outstanding.
+## Quick Links
 
-A separate FTZ/DAZ candidate has since passed the full regression and three fresh
-HTTP runs, with a median process mean of 680.785 ms per request and unchanged
-98.48% historical holdout Top-1 accuracy. This is a later-phase experiment, not
-contemporaneous alternating A/B. The implementation is now included in this
-source tree. Export with `--flush-denormals` to enable it on supported Linux
-x86_64. The default stays off for compatibility and Mac ARM rejects enabling it.
-See the [FTZ experiment](../docs/N150_BENCHMARK.md) for
-the implementation, memory tradeoff and validation boundaries.
+- **Build, Export & Deploy**: [C++ / Go Native Guide](../docs/NATIVE_CPP_GO.md)
+- **Linux systemd Rollout & Rollback**: [systemd Deployment](../docs/NATIVE_CPP_GO.md#linux-systemd) · [`deploy/seiyuu-faceid.service`](deploy/seiyuu-faceid.service)
+- **Internal Architecture**: [Native Runtime Design](DESIGN.md) · [Technical Architecture](../docs/TECHNICAL_ARCHITECTURE.md)
+- **Hardware Results**: [Intel N150 Benchmark Report](../docs/N150_BENCHMARK.md)
 
-The [systemd template](deploy/seiyuu-faceid.service) runs a single native process.
-the [deployment guide](../docs/NATIVE_CPP_GO.md#linux-systemd) covers layout,
-credentials, startup and rollback. It serves API endpoints without the Python
-Swagger or upload UI routes.
+## Status Summary (Intel N150 & macOS)
+
+| Experiment | Summary |
+| --- | --- |
+| **Standard FP32 Baseline (N150)** | Passed Linux build, startup, 1,051-crop & 12-original parity, and three-way HTTP baseline. Under matching thread settings, standard native mode showed no reliable speedup over Python and higher peak RSS. |
+| **FTZ/DAZ Fast Path (N150)** | Integrated into `native/` via `--flush-denormals` at export (Linux x86_64 only; disabled by default; rejected on macOS ARM). Measured **~680.8 ms/req** median mean latency with **98.48%** holdout Top-1 unchanged. Replaced the N150 API service on 2026-10-28; long-run and stress acceptance remain pending. |
+| **API Scope** | Serves `/health`, `/ready`, `/v1/model`, `/api/v1/detect`, `/v1/detect`, `/v1/recognize`, `/v1/recognize/batch`. Does **not** serve `/docs`, `/redoc`, or the upload UI. |

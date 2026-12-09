@@ -1,36 +1,44 @@
-# Python 原生服务部署包
+# 原生 Python 服务部署包（CI 交付物）
 
 [English](python.md) | [简体中文](python.zh-CN.md) | [日本語](python.ja.md)
 
-这是当前提交的 Python 源码、锁定依赖、配置及 systemd 模板，不含模型或密钥。
-模型来源与逐文件校验固定在 release/model-source.json。需要 Linux、uv 和运行 API 的 Python 3.13。
-首次下载工具需要 Python 3.11+。可以在另一台机器下载后复制 models/。
+包含当前提交的 Python 源码、`uv.lock`、配置文件与 `systemd` 模板（不含模型与密钥；模型来源与校验值固定在 `release/model-source.json`）。
 
-先安装 OpenCV 所需的系统运行库。Debian / Ubuntu 执行 —
+**前置要求**：Linux、[uv](https://docs.astral.sh/uv/)、Python 3.13（API 运行时）与 Python 3.11+（首次模型下载）。
 
-~~~bash
+## 1. 安装 OpenCV 系统运行库
+
+Debian / Ubuntu 执行：
+
+```bash
 sudo apt-get update
 sudo apt-get install -y ca-certificates libgl1 libglib2.0-0 libgomp1
-~~~
+```
 
-其他发行版需要提供等价的 OpenGL、GLib 与 OpenMP 运行库，否则导入 cv2 时会失败。
+*（其他发行版需安装对应的 OpenGL、GLib 与 OpenMP 运行库，否则 `import cv2` 将失败。）*
 
-在解压目录中执行 —
+## 2. 校验、下载模型并启动
 
-~~~bash
+在解压目录中执行：
+
+```bash
 sha256sum --check SHA256SUMS
 python3 tools/fetch_models.py
 uv sync --locked --no-dev --extra api --python 3.13
+
 export SEIYUU_FACEID_API_KEY='填写自己的随机密钥'
-SEIYUU_FACEID_CONFIG=configs/n150.yaml uv run --no-sync uvicorn seiyuu_faceid.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
-~~~
+SEIYUU_FACEID_CONFIG=configs/n150.yaml \
+  uv run --no-sync uvicorn seiyuu_faceid.api.app:create_app \
+  --factory --host 127.0.0.1 --port 8000 --workers 1
+```
 
-默认提供 HTTP API 和 /docs。N150 配置保留原模型与识别阈值。它没有 C++ 的 FTZ/DAZ 加速。
-生产环境可将目录放在 /opt/seiyuu-faceid，按 deploy/seiyuu-faceid.service 设置 faceid 用户，
-把 deploy/faceid-native.env.example 复制到 /etc/seiyuu-faceid.env 并填写密钥，
-然后安装模板、daemon-reload、enable --now。服务用户需要读取代码、模型和 .venv。
-环境文件保留 root:root、0600。服务模板默认关闭上传首页，修改环境变量后重启可开启。
+- **离线获取模型**：运行 `python3 tools/fetch_models.py --archive /path/to/downloaded-models.tar.gz`（或直接拷贝 `models/`）；首次 `uv sync` 需联网。
+- **默认能力**：提供 HTTP API 与 `/docs`；`configs/n150.yaml` 保留原模型与阈值，不含 C++ FTZ/DAZ 加速。
 
-首次安装 uv sync 需要网络。离线模型获取 —
-python3 tools/fetch_models.py --archive /路径/已下载的模型包.tar.gz。
-解压和文件校验完成后运行不需要模型下载连接。接口见 [API 文档](../../docs/API.zh-CN.md)。
+## 3. systemd 生产配置
+
+1. 将目录放到 `/opt/seiyuu-faceid`，按 `deploy/seiyuu-faceid.service` 配置 `faceid` 用户（对代码、`models/` 与 `.venv` 具备读权限）。
+2. 复制 `deploy/faceid-native.env.example` 到 `/etc/seiyuu-faceid.env`（`root:root`，权限 `0600`）并填写 `SEIYUU_FACEID_API_KEY`。
+3. 安装 `deploy/seiyuu-faceid.service` 到 `/etc/systemd/system/`，执行 `daemon-reload` 并 `enable --now`（模板默认关闭上传首页）。
+
+完整接口说明见 [API 文档](../../docs/API.zh-CN.md)。
